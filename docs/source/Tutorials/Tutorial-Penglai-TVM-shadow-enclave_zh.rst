@@ -32,7 +32,7 @@
   ./fork-host hello-world
 
 主机应用程序
-----------
+------------
 
 .. code-block:: c
 

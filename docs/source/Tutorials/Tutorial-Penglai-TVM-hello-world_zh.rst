@@ -37,7 +37,7 @@ Hello World (Penglai-TVM)
   
 
 主机应用程序
-----------
+------------
 .. code-block:: c
 
     #include "penglai-enclave.h"

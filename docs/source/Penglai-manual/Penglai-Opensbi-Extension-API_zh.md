@@ -1,10 +1,10 @@
 # Penglai opensbi扩展API
 
-### 介绍
+## 介绍
 
 本文档描述了PENGLAI飞地使用的Opensbi接口。它包含两部分：一部分是由主机内核调用的（主机端SBI扩展）；另一部分是由飞地调用的（飞地端SBI扩展）。
 
-### 用于Penglai飞地的主机端SBI扩展
+## 用于Penglai飞地的主机端SBI扩展
 
 + **扩展ID: 0x100100**
 
@@ -193,7 +193,7 @@
     | ENCLAVE_TIME_IRQ | 2    |
 
 
-### 用于Penglai飞地的飞地端SBI扩展
+## 用于Penglai飞地的飞地端SBI扩展
 
 + **S+U飞地**
 

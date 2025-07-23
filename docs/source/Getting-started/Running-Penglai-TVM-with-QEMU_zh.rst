@@ -48,7 +48,7 @@ Penglai-TVM的源代码可在 `这里 <https://github.com/Penglai-Enclave/Pengla
 
 如果一切正常，您将进入一个由Qemu启动的已安装Penglai的Linux终端。
 
-使用用户名：``root``和密码：``penglai``进入终端。
+使用用户名：``root`` 和密码：``penglai`` 进入终端。
 
 **安装enclave驱动**
 :: 
