@@ -51,6 +51,20 @@ Penglai 包含一套满足不同场景的系统。
    Penglai-manual/User-Manual-PMP_zh.md
 
 .. toctree::
+   :maxdepth: 2
+   :caption: Penglai-PMP 详细文档
+
+   Penglai-PMP/index_zh.md
+   Penglai-PMP/overview_zh.md
+   Penglai-PMP/user-guide/quick-start_zh.md
+   Penglai-PMP/architecture/system-architecture_zh.md
+   Penglai-PMP/architecture/security-monitor_zh.md
+   Penglai-PMP/developer-guide/enclave-interface_zh.md
+   Penglai-PMP/security/spmp-extension_zh.md
+   Penglai-PMP/api-reference/sbi-interface_zh.md
+   Penglai-PMP/troubleshooting/common-issues_zh.md
+
+.. toctree::
    :maxdepth: 1
    :caption: 常见问题
 
