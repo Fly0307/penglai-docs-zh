@@ -33,5 +33,8 @@ templates_path = ['_templates']
 
 html_theme = 'sphinx_rtd_theme'
 
+# Static files (images, CSS, etc.)
+html_static_path = ['_static', 'images']
+
 # -- Options for EPUB output
 epub_show_urls = 'footnote'

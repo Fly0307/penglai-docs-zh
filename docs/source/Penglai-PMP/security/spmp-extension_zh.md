@@ -215,9 +215,14 @@ int spmp_free_region(int region_id) {
 
 ### 硬件检查流程
 
-<p align="center">
-  <img src="/images/硬件检查流程.png" alt="硬件检查流程" width="600">
-</p>
+```{figure} ../../images/硬件检查流程.png
+:name: hardware-check-flow
+:alt: 硬件检查流程
+:width: 600px
+:align: center
+
+硬件检查流程
+```
 
 
 ### 软件处理

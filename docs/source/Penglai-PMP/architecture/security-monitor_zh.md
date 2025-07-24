@@ -53,9 +53,14 @@ opensbi-1.2/
 
 ### 核心模块关系
 
-<p align="center">
-  <img src="/images/核心模块关系.png" alt="核心模块关系" width="600">
-</p>
+```{figure} ../../images/核心模块关系.png
+:name: core-module-relationship
+:alt: 核心模块关系
+:width: 600px
+:align: center
+
+核心模块关系
+```
 
 
 
@@ -189,9 +194,14 @@ typedef enum {
 
 ### 飞地生命周期
 
-<p align="center">
-  <img src="/images/Enclave生命周期.png" alt="飞地生命周期" width="600">
-</p>
+```{figure} ../../images/Enclave生命周期.png
+:name: enclave-lifecycle
+:alt: 飞地生命周期
+:width: 600px
+:align: center
+
+飞地生命周期
+```
 
 ## 内存管理
 
