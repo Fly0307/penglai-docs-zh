@@ -162,22 +162,22 @@ Penglai SDK
 ### 1. 飞地创建流程
 
 <p align="center">
-  <img src="../../images/Enclave创建流程.png" alt="Enclave创建流程" width="600">
+  <img src="/images/Enclave创建流程.png" alt="Enclave创建流程" width="600">
 </p>
 
 
 ### 2. 飞地执行流程
 
-![Enclave执行流程](../../images/Enclave执行流程.png "Enclave执行流程")
+![Enclave执行流程](/images/Enclave执行流程.png "Enclave执行流程")
 
 <!-- <p align="center">
-  <img src="../../images/Enclave执行流程.png" alt="Enclave执行流程" width="600">
+  <img src="/images/Enclave执行流程.png" alt="Enclave执行流程" width="600">
 </p> -->
 
 ### 3. 内存管理流程
 
 <p align="center">
-  <img src="../../images/内存管理流程.png" alt="内存管理流程" width="600">
+  <img src="/images/内存管理流程.png" alt="内存管理流程" width="600">
 </p>
 
 

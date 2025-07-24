@@ -54,7 +54,7 @@ opensbi-1.2/
 ### 核心模块关系
 
 <p align="center">
-  <img src="../../images/核心模块关系.png" alt="核心模块关系" width="600">
+  <img src="/images/核心模块关系.png" alt="核心模块关系" width="600">
 </p>
 
 
@@ -190,7 +190,7 @@ typedef enum {
 ### 飞地生命周期
 
 <p align="center">
-  <img src="../../images/Enclave生命周期.png" alt="飞地生命周期" width="600">
+  <img src="/images/Enclave生命周期.png" alt="飞地生命周期" width="600">
 </p>
 
 ## 内存管理
