@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> FRESH: sm_create_enclave
+    FRESH --> RUNNABLE: 初始化完成
+    RUNNABLE --> RUNNING: sm_run_enclave
+    RUNNING --> RUNNABLE: 正常退出
+    RUNNING --> STOPPED: sm_stop_enclave
+    STOPPED --> RUNNING: sm_resume_enclave
+    RUNNABLE --> DESTROYED: sm_destroy_enclave
+    RUNNING --> DESTROYED: sm_destroy_enclave
+    STOPPED --> DESTROYED: sm_destroy_enclave
+    DESTROYED --> [*]

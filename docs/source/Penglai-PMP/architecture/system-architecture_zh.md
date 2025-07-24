@@ -161,93 +161,25 @@ Penglai SDK
 
 ### 1. 飞地创建流程
 
-```mermaid
-sequenceDiagram
-    participant UA as 用户应用
-    participant HL as Host库
-    participant KD as 内核驱动
-    participant SM as 安全监控器
-    participant HW as 硬件
-    
-    UA->>HL: enclave_create()
-    HL->>KD: ioctl(CREATE_ENCLAVE)
-    KD->>KD: 验证参数
-    KD->>KD: 分配内核内存
-    KD->>SM: SBI_CREATE_ENCLAVE
-    SM->>SM: 分配安全内存
-    SM->>HW: 配置PMP寄存器
-    SM->>SM: 加载飞地二进制
-    SM->>SM: 计算度量值
-    SM->>SM: 初始化飞地状态
-    SM-->>KD: 返回EID
-    KD-->>HL: 返回结果
-    HL-->>UA: 返回飞地句柄
-```
+<p align="center">
+  <img src="../../images/Enclave创建流程.png" alt="Enclave创建流程" width="600">
+</p>
+
 
 ### 2. 飞地执行流程
 
-```mermaid
-sequenceDiagram
-    participant HA as Host应用
-    participant KD as 内核驱动
-    participant SM as 安全监控器
-    participant EA as 飞地应用
-    
-    HA->>KD: ioctl(RUN_ENCLAVE)
-    KD->>SM: SBI_RUN_ENCLAVE
-    SM->>SM: 保存Host上下文
-    SM->>SM: 配置飞地PMP
-    SM->>SM: 加载飞地上下文
-    SM->>EA: 跳转到飞地入口
-    
-    loop 飞地执行
-        EA->>EA: 业务逻辑处理
-        
-        alt OCALL调用
-            EA->>SM: SBI_ENCLAVE_OCALL
-            SM->>SM: 保存飞地上下文
-            SM->>SM: 恢复Host上下文
-            SM-->>KD: OCALL事件
-            KD-->>HA: 处理OCALL
-            HA->>KD: OCALL响应
-            KD->>SM: SBI_RESUME_ENCLAVE
-            SM->>SM: 保存Host上下文
-            SM->>SM: 恢复飞地上下文
-            SM->>EA: 继续执行
-        else 正常退出
-            EA->>SM: SBI_EXIT_ENCLAVE
-            SM->>SM: 保存飞地上下文
-            SM->>SM: 恢复Host上下文
-            SM-->>KD: 返回执行结果
-            KD-->>HA: 返回结果
-        end
-    end
-```
+![Enclave执行流程](../../images/Enclave执行流程.png "Enclave执行流程")
+
+<!-- <p align="center">
+  <img src="../../images/Enclave执行流程.png" alt="Enclave执行流程" width="600">
+</p> -->
 
 ### 3. 内存管理流程
 
-```mermaid
-flowchart TD
-    A[内存分配请求] --> B{请求类型}
-    B -->|Host内存| C[内核分配器]
-    B -->|飞地内存| D[安全监控器]
-    
-    C --> E[get_free_pages]
-    C --> F[kmalloc]
-    E --> G[Host物理页面]
-    F --> G
-    
-    D --> H{安全内存池}
-    H -->|有空闲| I[分配内存块]
-    H -->|无空闲| J[扩展内存池]
-    J --> K[SBI_MEMORY_EXTEND]
-    K --> L[配置新PMP区域]
-    L --> I
-    I --> M[飞地物理内存]
-    
-    G --> N[用户态映射]
-    M --> O[飞地地址空间]
-```
+<p align="center">
+  <img src="../../images/内存管理流程.png" alt="内存管理流程" width="600">
+</p>
+
 
 ## 安全边界
 

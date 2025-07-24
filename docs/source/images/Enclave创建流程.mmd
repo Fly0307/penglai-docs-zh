@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant UA as 用户应用
+    participant HL as Host库
+    participant KD as 内核驱动
+    participant SM as 安全监控器
+    participant HW as 硬件
+    
+    UA->>HL: enclave_create()
+    HL->>KD: ioctl(CREATE_ENCLAVE)
+    KD->>KD: 验证参数
+    KD->>KD: 分配内核内存
+    KD->>SM: SBI_CREATE_ENCLAVE
+    SM->>SM: 分配安全内存
+    SM->>HW: 配置PMP寄存器
+    SM->>SM: 加载飞地二进制
+    SM->>SM: 计算度量值
+    SM->>SM: 初始化飞地状态
+    SM-->>KD: 返回EID
+    KD-->>HL: 返回结果
+    HL-->>UA: 返回飞地句柄

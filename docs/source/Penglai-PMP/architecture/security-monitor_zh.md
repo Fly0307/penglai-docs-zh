@@ -53,30 +53,11 @@ opensbi-1.2/
 
 ### 核心模块关系
 
-```mermaid
-graph TD
-    A[SBI调用处理] --> B[飞地管理]
-    A --> C[内存管理]
-    B --> D[线程状态管理]
-    B --> E[生命周期管理]
-    C --> F[PMP配置]
-    C --> G[安全内存分配]
-    F --> H[平台抽象层]
-    H --> I[硬件接口]
-    E --> J[远程认证]
-    
-    subgraph "平台相关"
-        H
-        I
-    end
-    
-    subgraph "核心功能"
-        B
-        C
-        D
-        E
-    end
-```
+<p align="center">
+  <img src="../../images/核心模块关系.png" alt="核心模块关系" width="600">
+</p>
+
+
 
 ## SBI接口设计
 
@@ -208,19 +189,9 @@ typedef enum {
 
 ### 飞地生命周期
 
-```mermaid
-stateDiagram-v2
-    [*] --> FRESH: sm_create_enclave
-    FRESH --> RUNNABLE: 初始化完成
-    RUNNABLE --> RUNNING: sm_run_enclave
-    RUNNING --> RUNNABLE: 正常退出
-    RUNNING --> STOPPED: sm_stop_enclave
-    STOPPED --> RUNNING: sm_resume_enclave
-    RUNNABLE --> DESTROYED: sm_destroy_enclave
-    RUNNING --> DESTROYED: sm_destroy_enclave
-    STOPPED --> DESTROYED: sm_destroy_enclave
-    DESTROYED --> [*]
-```
+<p align="center">
+  <img src="../../images/Enclave生命周期.png" alt="飞地生命周期" width="600">
+</p>
 
 ## 内存管理
 

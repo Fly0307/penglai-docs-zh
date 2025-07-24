@@ -215,26 +215,10 @@ int spmp_free_region(int region_id) {
 
 ### 硬件检查流程
 
-```mermaid
-flowchart TD
-    A[内存访问请求] --> B{地址转换}
-    B --> C[查找匹配的sPMP区域]
-    C --> D{找到区域?}
-    D -->|否| E[检查默认策略]
-    D -->|是| F[检查权限]
-    E --> G{允许访问?}
-    F --> H{权限匹配?}
-    G -->|是| I[允许访问]
-    G -->|否| J[触发异常]
-    H -->|是| K[检查所有者]
-    H -->|否| J
-    K --> L{所有者匹配?}
-    L -->|是| I
-    L -->|否| J
-    
-    I --> M[完成访问]
-    J --> N[PMP违规异常]
-```
+<p align="center">
+  <img src="../../images/硬件检查流程.png" alt="硬件检查流程" width="600">
+</p>
+
 
 ### 软件处理
 

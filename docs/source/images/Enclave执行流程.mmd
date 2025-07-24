@@ -1,0 +1,35 @@
+sequenceDiagram
+    participant HA as Host应用
+    participant KD as 内核驱动
+    participant SM as 安全监控器
+    participant EA as 飞地应用
+    
+    HA->>KD: ioctl(RUN_ENCLAVE)
+    KD->>SM: SBI_RUN_ENCLAVE
+    SM->>SM: 保存Host上下文
+    SM->>SM: 配置飞地PMP
+    SM->>SM: 加载飞地上下文
+    SM->>EA: 跳转到飞地入口
+    
+    loop 飞地执行
+        EA->>EA: 业务逻辑处理
+        
+        alt OCALL调用
+            EA->>SM: SBI_ENCLAVE_OCALL
+            SM->>SM: 保存飞地上下文
+            SM->>SM: 恢复Host上下文
+            SM-->>KD: OCALL事件
+            KD-->>HA: 处理OCALL
+            HA->>KD: OCALL响应
+            KD->>SM: SBI_RESUME_ENCLAVE
+            SM->>SM: 保存Host上下文
+            SM->>SM: 恢复飞地上下文
+            SM->>EA: 继续执行
+        else 正常退出
+            EA->>SM: SBI_EXIT_ENCLAVE
+            SM->>SM: 保存飞地上下文
+            SM->>SM: 恢复Host上下文
+            SM-->>KD: 返回执行结果
+            KD-->>HA: 返回结果
+        end
+    end

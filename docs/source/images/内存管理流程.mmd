@@ -1,0 +1,20 @@
+flowchart TD
+    A[内存分配请求] --> B{请求类型}
+    B -->|Host内存| C[内核分配器]
+    B -->|飞地内存| D[安全监控器]
+    
+    C --> E[get_free_pages]
+    C --> F[kmalloc]
+    E --> G[Host物理页面]
+    F --> G
+    
+    D --> H{安全内存池}
+    H -->|有空闲| I[分配内存块]
+    H -->|无空闲| J[扩展内存池]
+    J --> K[SBI_MEMORY_EXTEND]
+    K --> L[配置新PMP区域]
+    L --> I
+    I --> M[飞地物理内存]
+    
+    G --> N[用户态映射]
+    M --> O[飞地地址空间]

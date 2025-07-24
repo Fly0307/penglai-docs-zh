@@ -46,23 +46,23 @@ Penglai 包含一套满足不同场景的系统。
    :maxdepth: 1
    :caption: Penglai 手册
 
-   Penglai-manual/Penglai-Opensbi-Extension-API_zh.md
-   Penglai-manual/User-Manual-TVM_zh.md
-   Penglai-manual/User-Manual-PMP_zh.md
+   Penglai-manual/Penglai-Opensbi-Extension-API_zh.rst
+   Penglai-manual/User-Manual-TVM_zh.rst
+   Penglai-manual/User-Manual-PMP_zh.rst
 
 .. toctree::
    :maxdepth: 2
    :caption: Penglai-PMP 详细文档
 
-   Penglai-PMP/index_zh.md
-   Penglai-PMP/overview_zh.md
-   Penglai-PMP/user-guide/quick-start_zh.md
-   Penglai-PMP/architecture/system-architecture_zh.md
-   Penglai-PMP/architecture/security-monitor_zh.md
-   Penglai-PMP/developer-guide/enclave-interface_zh.md
-   Penglai-PMP/security/spmp-extension_zh.md
-   Penglai-PMP/api-reference/sbi-interface_zh.md
-   Penglai-PMP/troubleshooting/common-issues_zh.md
+   Penglai-PMP/index_zh.rst
+   Penglai-PMP/overview_zh.rst
+   Penglai-PMP/user-guide/quick-start_zh.rst
+   Penglai-PMP/architecture/system-architecture_zh.rst
+   Penglai-PMP/architecture/security-monitor_zh.rst
+   Penglai-PMP/developer-guide/enclave-interface_zh.rst
+   Penglai-PMP/security/spmp-extension_zh.rst
+   Penglai-PMP/api-reference/sbi-interface_zh.rst
+   Penglai-PMP/troubleshooting/common-issues_zh.rst
 
 .. toctree::
    :maxdepth: 1
