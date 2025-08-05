@@ -183,6 +183,8 @@ API参考
        EAPP_RETURN(0);
    }
 
+参考：`eapp.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/app/include/eapp.h>`_, [print.h](https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/app/include/print.h)
+
 OCALL接口
 ---------
 
@@ -225,6 +227,8 @@ OCALL常量
    * - ``OCALL_DERIVE_SEAL_KEY``
      - 10
      - 派生密封密钥
+
+参考：`ocall.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/app/include/ocall.h>`_
 
 数据密封API
 -----------
@@ -343,6 +347,8 @@ OCALL常量
        return ret;
    }
 
+参考：`seal.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/app/include/seal.h>`_
+
 加密API
 -------
 
@@ -441,6 +447,8 @@ Penglai SDK还提供了以下算法的实现：
 - **随机数生成**
 
 有关这些算法的详细API信息，请参考 ``lib/gm/include`` 目录中的头文件。
+
+参考：`SM4_Enc.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/gm/include/SM4_Enc.h>`_
 
 其他资源
 --------

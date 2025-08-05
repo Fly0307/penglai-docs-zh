@@ -35,6 +35,8 @@ Penglai通过两个自定义SBI扩展接口扩展OpenSBI：
 
 这些扩展实现了标准接口，允许宿主操作系统和飞地通过SBI调用与OpenSBI通信。
 
+参考：`sbi_ecall_penglai.c <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.3/lib/sbi/sbi_ecall_penglai.c>`_
+
 2. SBI调用实现
 ^^^^^^^^^^^^^^
 
@@ -50,6 +52,8 @@ Penglai通过两个自定义SBI扩展接口扩展OpenSBI：
 
 这些操作允许宿主操作系统（通过内核驱动）以安全的方式创建和管理飞地。
 
+参考：`sbi_ecall_penglai.c <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.3/lib/sbi/sbi_ecall_penglai.c>`_
+
 3. 飞地结构
 ^^^^^^^^^^^
 
@@ -63,6 +67,8 @@ Penglai通过两个自定义SBI扩展接口扩展OpenSBI：
 
 该结构维护了管理飞地资源和执行上下文所需的所有信息。
 
+参考：`enclave.h <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.3/include/sm/enclave.h>`_
+
 4. 基于PMP的内存隔离
 ^^^^^^^^^^^^^^^^^^^^
 
@@ -73,6 +79,8 @@ Penglai使用RISC-V的物理内存保护（PMP）机制来强制飞地与宿主�
 - 操作模式（例如，TOR - 范围顶部）
 
 当飞地运行时，PMP被配置为保护其内存区域，防止其他软件（包括宿主操作系统）访问。
+
+参考：`pmp.h <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.3/include/sm/pmp.h>`_
 
 版本支持与兼容性
 ----------------
@@ -191,6 +199,8 @@ OpenSBI中的安全监控程序（SM）处理SBI调用，相应配置PMP硬件�
 
 1. **宿主到飞地** ：当调用 ``SBI_RUN_ENCLAVE`` 时，SM保存宿主上下文，为飞地配置PMP，并将控制权转移至飞地入口点。
 2. **飞地到宿主** ：当飞地调用 ``SBI_EXIT_ENCLAVE`` 或 ``SBI_ENCLAVE_OCALL`` 时，SM保存飞地上下文，重新配置PMP以保护飞地内存但允许宿主访问其自身内存，并将控制权返回给宿主。
+
+参考：`sbi_ecall_penglai.c <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.3/lib/sbi/sbi_ecall_penglai.c>`_
 
 定制OpenSBI集成
 ---------------

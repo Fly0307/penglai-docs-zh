@@ -103,6 +103,8 @@ Penglai区分两种类型的内存：
 
 这些页管理功能确保了正确的内存映射，同时保持隔离。
 
+参考：`penglai-enclave-page.c <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/penglai-enclave-driver/penglai-enclave-page.c>`_
+
 飞地生命周期
 ------------
 

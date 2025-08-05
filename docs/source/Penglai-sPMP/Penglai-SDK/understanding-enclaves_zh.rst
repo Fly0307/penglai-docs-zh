@@ -11,6 +11,8 @@
 2. 在飞地内处理的数据保持机密
 3. 飞地执行状态得到保留和保护
 
+参考：`README.md <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/README.md>`_
+
 飞地生命周期
 ------------
 
@@ -65,6 +67,8 @@
 - 为飞地分配受保护内存
 - 设置初始飞地状态
 
+参考：`demo/host/host.c <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/host/host.c>`_
+
 2. 验证（可选）
 ^^^^^^^^^^^^^^^
 
@@ -98,6 +102,7 @@
    PLenclave_finalize(enclave);
 
 这将释放与飞地相关的所有资源。
+参考：`lib/host/include/penglai-enclave.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/host/include/penglai-enclave.h>`_
 
 飞地内存布局
 ------------
@@ -121,6 +126,8 @@
 - **代码与数据**：包含飞地的程序代码和静态数据
 - **堆**：用于飞地内的动态内存分配
 - **非受信内存**：与主机通信的共享区域
+
+参考：`lib/app/include/eapp.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/app/include/eapp.h>`_
 
 编程飞地
 --------
@@ -188,6 +195,8 @@
 - **eapp_print**：用于调试输出的安全打印函数
 - **EAPP_RETURN**：从飞地返回到主机
 
+参考：`demo/prime/prime.c <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/prime/prime.c>`_
+
 主机-飞地通信
 -------------
 
@@ -218,6 +227,8 @@
    get_name_t *args_after_run = (get_name_t *)untrusted_mem_extent;
    printf("1 + 2 = %d\n", args_after_run->C);
 
+参考：`demo/hello_arguement/host/host.c <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/hello_arguement/host/host.c>`_
+
 在飞地内处理参数
 ^^^^^^^^^^^^^^^^
 
@@ -235,6 +246,8 @@
     
    // 将结果写回非受信内存
    memcpy((void *)DEFAULT_UNTRUSTED_PTR, &arguement_protected, sizeof(get_name_t));
+
+参考：`demo/hello_arguement/enclave/prime.c <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/hello_arguement/enclave/prime.c>`_
 
 安全考虑
 --------

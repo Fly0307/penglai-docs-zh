@@ -43,7 +43,7 @@ enclave的创建和销毁涉及影响性能的重要操作：
 - **创建开销**：创建enclave需要内存分配、PMP配置和各种结构的初始化。这些操作相对昂贵，应在性能关键应用中尽量减少。
 - **动态内存分配**：系统使用kmalloc在enclave操作期间进行各种分配，可能会引入不可预测的延迟。
 
-参考：`penglai-enclave.c <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/penglai-enclave-driver/penglai-enclave.c>`_，`enclave.h <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.2/include/sm/enclave.h>`_
+参考：`penglai-enclave.c <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/penglai-enclave-driver/penglai-enclave.c>`_，`enclave.h <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.3/include/sm/enclave.h>`_
 
 上下文切换
 ^^^^^^^^^^
@@ -53,7 +53,7 @@ enclave的创建和销毁涉及影响性能的重要操作：
 - **世界转换**：每次从正常世界到enclave世界的转换都涉及保存和恢复CPU上下文以及更新PMP配置。
 - **时间分片**：enclave按时间分片（由ENCLAVE_TIME_CREDITS定义）操作，这影响调度和响应性。
 
-参考：`enclave.h <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.2/include/sm/enclave.h>`_
+参考：`enclave.h <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.3/include/sm/enclave.h>`_
 
 PMP配置影响
 -----------
@@ -64,7 +64,7 @@ PMP配置影响
 - **有限的PMP条目**：RISC-V平台通常有有限的PMP寄存器数量（定义为NPMP，即16个），这限制了内存区域的高效保护方式。
 - **PMP配置开销**：如 ``set_pmp_and_sync()`` 等函数配置PMP条目并在核心间同步，增加了enclave操作的开销。
 
-参考：`pmp.h <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.2/include/sm/pmp.h>`_
+参考：`pmp.h <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.3/include/sm/pmp.h>`_
 
 优化OCalls和ECalls
 ------------------
@@ -93,7 +93,7 @@ enclave与不可信世界之间的调用对性能有显著影响：
 - **最小化世界转换**：每次enclave与正常世界之间的转换（ECalls和OCalls）都会产生开销。尽可能批量操作以减少转换。
 - **缓冲区管理**：enclave与不可信世界之间的共享缓冲区需要谨慎管理，可能涉及额外的复制操作。
 
-参考：`enclave.h <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.2/include/sm/enclave.h>`_
+参考：`enclave.h <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.3/include/sm/enclave.h>`_
 
 中断处理与性能
 --------------

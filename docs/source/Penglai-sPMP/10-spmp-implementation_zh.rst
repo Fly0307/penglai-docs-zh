@@ -123,6 +123,8 @@ Penglai 提供了一个简单的 API 用于配置 sPMP 区域：
 
 这些宏处理访问 sPMP CSRs 的底层细节，包括通过 sfence.vma 指令进行适当的同步。
 
+参考：`spmp.h#L52-L84 <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.3/include/sm/platform/spmp/spmp.h#L52-L84>`_
+
 使用 sPMP 进行内存管理
 ----------------------
 
@@ -163,6 +165,8 @@ Penglai 实现了一个与 sPMP 协作的内存管理系统，用于为隔离区
 - 相同大小的空闲块通过链表进行跟踪
 - 当一个块被分割时，生成的"伙伴"被添加到适当大小的列表中
 
+参考：`enclave_mm.h <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.3/include/sm/platform/pmp/enclave_mm.h>`_
+
 隔离区内存保护
 ^^^^^^^^^^^^^^
 
@@ -183,6 +187,8 @@ Penglai 实现了一个与 sPMP 协作的内存管理系统，用于为隔离区
    int retrieve_enclave_access(struct enclave_t *enclave);
 
 这些函数配置 sPMP 条目，以对不同内存区域实施适当的访问权限。
+
+参考：`enclave_mm.h <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.3/include/sm/platform/pmp/enclave_mm.h>`_
 
 内存分配 API
 ^^^^^^^^^^^^
@@ -255,6 +261,8 @@ sPMP 实现提供了几个关键的安全保证：
 2. 确定违规访问
 3. 采取适当行动（终止隔离区、记录违规等）
 
+参考：`spmp.h <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.3/include/sm/platform/spmp/spmp.h>`_
+
 使用流程
 --------
 
@@ -317,6 +325,8 @@ Penglai 系统中 sPMP 的典型使用流程如下（同PMP流程）：
       // 检查一个区域是否包含另一个区域
       #define region_contain(pa0, size0, pa1, size1) (((unsigned long)(pa0) <= (unsigned long)(pa1)) \
           && (((unsigned long)(pa0) + (unsigned long)(size0)) >= ((unsigned long)(pa1) + (unsigned long)(size1))))
+
+参考：`enclave_mm.h <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.3/include/sm/platform/pmp/enclave_mm.h>`_
 
 结论
 ----

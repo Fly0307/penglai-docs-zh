@@ -189,7 +189,7 @@ IOCTL接口
        }
    }
 
-参考：[penglai-enclave-ioctl.c]
+参考：`penglai-enclave-ioctl.c <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/penglai-enclave-driver/penglai-enclave-ioctl.c>`_
 
 OCALL机制
 ^^^^^^^^^
@@ -271,7 +271,7 @@ OCALL机制
 - ``SBI_SM_STOP_ENCLAVE`` (96)：停止飞地
 - ``SBI_SM_DESTROY_ENCLAVE`` (94)：销毁飞地
 
-参考：[penglai-enclave.h]
+参考：`penglai-enclave.h <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/penglai-enclave-driver/penglai-enclave.h>`_
 
 验证
 ----

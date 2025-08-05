@@ -31,7 +31,7 @@ Penglai的安全架构由多个层级组成，每个层级具有不同的安全�
 
 信任边界建立在OpenSBI层，该层运行在特权机器模式（M模式）并利用sPMP强制内存隔离。
 
-参考：`sbi_ecall_penglai.c <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.2/lib/sbi/sbi_ecall_penglai.c>`_
+参考：`sbi_ecall_penglai.c <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.3/lib/sbi/sbi_ecall_penglai.c>`_
 
 基于sPMP的内存保护
 -----------------
@@ -138,7 +138,7 @@ Penglai通过OCALLs（从飞地到主机的调用）和ECALLs（从主机到飞�
 
 通过安全监视器调用为飞地分配内存，建立适当的隔离。
 
-参考：`sbi_ecall_penglai.c#L37-L39 <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.2/lib/sbi/sbi_ecall_penglai.c#L37-L39>`_
+参考：`sbi_ecall_penglai.c#L37-L39 <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.3/lib/sbi/sbi_ecall_penglai.c#L37-L39>`_
 
 内存权限
 ~~~~~~~~
@@ -152,7 +152,7 @@ Penglai通过OCALLs（从飞地到主机的调用）和ECALLs（从主机到飞�
 
 飞地内的不同内存区域根据其用途具有适当的权限。
 
-参考：penglai-enclave-page.h
+参考：`penglai-enclave-page.h <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/penglai-enclave-driver/penglai-enclave-page.h>`_
 
 威胁模型详细分析
 ~~~~~~~~~~~~~~~

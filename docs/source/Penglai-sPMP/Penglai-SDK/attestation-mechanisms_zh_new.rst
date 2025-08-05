@@ -194,7 +194,7 @@
    ./sign_tool sign -enclave your_enclave.bin -key your_private_key.pem -out signed_enclave.bin
 
 2. 在您的宿主应用程序中，根据需要请求证明
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: c
 

@@ -144,6 +144,8 @@ PMP 是 RISC-V 的标准特性，允许机器模式（M 模式）设置物理内
 3. 安全监控器使用 PMP 条目配置保护
 4. 隔离区初始化并准备运行
 
+参考：`penglai-enclave-ioctl.c <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/penglai-enclave-driver/penglai-enclave-ioctl.c>`_
+
 隔离区执行
 ^^^^^^^^^^
 
@@ -187,6 +189,8 @@ PMP 是 RISC-V 的标准特性，允许机器模式（M 模式）设置物理内
 3. 安全监控器清除 PMP 条目
 4. 内存被回收
 
+参考：[penglai-enclave.h]
+
 与 OpenSBI 集成
 ---------------
 
@@ -221,6 +225,8 @@ Penglai 通过 Penglai 隔离区驱动模块（ ``penglai-enclave-driver`` ）�
 - ELF 加载功能
 - IOCTL 接口供应用程序使用
 - 共享内存管理
+
+参考：[penglai-enclave-driver.c]
 
 与 openEuler 集成
 -----------------

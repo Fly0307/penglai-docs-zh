@@ -52,6 +52,7 @@
    - 运行和停止飞地
    - 管理与飞地的通信
    - 支持验证
+参考：`penglai-enclave.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/host/include/penglai-enclave.h>`_
 
 2. **主机应用**：在正常世界中运行的不可信代码，使用主机库API与飞地交互。
 
@@ -73,6 +74,7 @@
    - SM3哈希算法
    - SM4加密
    - 安全随机数生成
+参考：`eapp.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/app/include/eapp.h>`_, [ocall.h](https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/app/include/ocall.h)
 
 3. **Musl C库**：专为在飞地内使用而适配的轻量级C标准库实现，提供安全环境中的标准C函数。
 
