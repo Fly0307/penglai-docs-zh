@@ -19,10 +19,9 @@ Penglai sPMP (scalable Physical Memory Protection) 是一个基于RISC-V架构�
    10-spmp-implementation_zh
    11-version-compatibility_zh
    12-security-model_zh
-   13patch-analysis_zh
+   13-patch-analysis_zh
    14-performance-considerations_zh
-   15-sdk-overview_zh
-   .. Penglai-SDK/index_zh
+   Penglai-SDK/index_zh
 
 .. 索引和表格
 .. ==================

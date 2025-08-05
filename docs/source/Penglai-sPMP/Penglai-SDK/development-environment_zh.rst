@@ -1,10 +1,10 @@
 开发环境设置
-=============
+============
 
 设置您的Penglai SDK开发环境涉及配置适当的交叉编译工具链、构建SDK组件以及设置签名工具。本指南将引导您完成每个步骤，以确保顺畅的开发体验。
 
 前置条件
----------
+--------
 
 在开始使用Penglai SDK之前，请确保您的开发机器上已安装以下前置条件：
 
@@ -26,12 +26,12 @@
 参考：`app.mk <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/app.mk>`_, `Makefile <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/Makefile>`_
 
 安装方法
----------
+--------
 
 您有两种设置开发环境的选择：
 
 选项1：Docker环境（推荐给初学者）
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Penglai提供了一个预装所有必要工具的Docker环境。这是最简单的入门方式。
 
@@ -51,7 +51,7 @@ Penglai提供了一个预装所有必要工具的Docker环境。这是最简单�
        # 按照Penglai仓库中的Docker设置说明操作
 
 选项2：手动安装
-^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^
 
 如果您更喜欢手动设置环境：
 
@@ -84,7 +84,7 @@ Penglai提供了一个预装所有必要工具的Docker环境。这是最简单�
        ./replace_compiler_prefix.sh
 
 构建SDK
---------
+-------
 
 设置好环境后：
 
@@ -108,7 +108,7 @@ Penglai提供了一个预装所有必要工具的Docker环境。这是最简单�
 参考：`musl.config.md <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/docs/musl.config.md>`_
 
 设置签名工具
--------------
+------------
 
 飞地在执行前必须进行签名。要设置签名工具：
 
@@ -137,7 +137,7 @@ Penglai提供了一个预装所有必要工具的Docker环境。这是最简单�
 参考：`penglai_sign_tool.md <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/sign_tool/penglai_sign_tool.md>`_
 
 环境验证
----------
+--------
 
 通过构建和运行示例应用程序来验证您的开发环境是否正确设置：
 
@@ -165,10 +165,10 @@ Penglai提供了一个预装所有必要工具的Docker环境。这是最简单�
 如果演示运行成功，您的开发环境已正确设置。
 
 常见问题排查
--------------
+------------
 
 编译器未找到
-^^^^^^^^^^^^^
+^^^^^^^^^^^^
 
 如果您遇到关于RISC-V编译器未找到的错误，请确保：
 
@@ -177,7 +177,7 @@ Penglai提供了一个预装所有必要工具的Docker环境。这是最简单�
 - 对于openEuler，您已运行 ``replace_compiler_prefix.sh`` 脚本
 
 签名问题
-^^^^^^^^^
+^^^^^^^^
 
 如果您在飞地签名时遇到错误：
 
@@ -185,14 +185,14 @@ Penglai提供了一个预装所有必要工具的Docker环境。这是最简单�
 - 检查您的密钥是否为正确的格式（PEM）
 
 内存限制
-^^^^^^^^^
+^^^^^^^^
 
 如果您的应用程序因内存相关错误而崩溃：
 
 - 尝试按照"构建SDK"部分中的描述增加 ``brk_size`` 和 ``mmap_size``
 
 下一步
--------
+------
 
 现在您的开发环境已设置好，您可以：
 

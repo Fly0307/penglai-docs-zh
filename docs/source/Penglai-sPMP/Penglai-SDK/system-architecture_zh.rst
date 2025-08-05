@@ -1,10 +1,10 @@
 系统架构
-===========
+========
 
 蓬莱SDK为在RISC-V平台上使用蓬莱可信执行环境（TEE）开发可信应用提供了一个全面的框架。本文档探讨了蓬莱SDK的架构设计，解释了各个组件如何协同工作以创建安全飞地。
 
 架构概览
----------
+--------
 
 蓬莱利用RISC-V平台上的硬件隔离机制（sPMP和PMP）来创建称为飞地的安全执行环境。系统架构设计在不受信任的主机环境和受信任的飞地环境之间有明确的分隔。
 
@@ -39,12 +39,12 @@
 这种架构在不受信任的主机系统和受信任的飞地代码之间提供了 **强隔离** ，并定义了明确的接口以实现它们之间的安全通信。
 
 核心组件
----------
+--------
 
 蓬莱SDK由多个关键组件组成，每个组件在安全计算框架中都有特定的用途：
 
 主机端组件
-^^^^^^^^^^^
+^^^^^^^^^^
 
 1. **主机库（** ``lib/host`` **）**：为主机应用提供API，以管理飞地的生命周期：
 
@@ -58,7 +58,7 @@
 参考：`penglai-enclave.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/host/include/penglai-enclave.h>`_
 
 飞地端组件
-^^^^^^^^^^^
+^^^^^^^^^^
 
 1. **飞地库（** ``lib/app`` **）**：核心库，提供：
 
@@ -79,7 +79,7 @@
 参考：`eapp.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/app/include/eapp.h>`_, `ocall.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/app/include/ocall.h>`_
 
 开发工具
-^^^^^^^^^
+^^^^^^^^
 
 1. **签名工具**：用于签名飞地二进制文件，建立信任链并确保飞地代码的完整性。
 2. **SSL支持**：与加密库集成，用于安全通信。
@@ -87,7 +87,7 @@
 参考：`penglai_sign_tool.md <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/sign_tool/penglai_sign_tool.md>`_
 
 内存架构
----------
+--------
 
 蓬莱为飞地实现了结构化的内存布局，以确保安全执行：
 
@@ -112,12 +112,12 @@
 参考：`eapp.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/app/include/eapp.h>`_
 
 通信接口
----------
+--------
 
 主机和飞地环境之间的通信遵循严格定义的路径，以保持安全的同时实现必要的交互：
 
 主机到飞地通信
-^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^
 
 主机应用通过以下接口与飞地交互：
 
@@ -148,7 +148,7 @@
 参考：`penglai-enclave.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/host/include/penglai-enclave.h>`_
 
 飞地到主机通信（OCALLs）
-^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 飞地可以通过OCALL机制对外部世界进行受控调用：
 
@@ -186,7 +186,7 @@
 参考：`ocall.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/app/include/ocall.h>`_
 
 参数传递
----------
+--------
 
 主机和飞地之间通过明确定义的结构传递参数：
 
@@ -197,7 +197,7 @@
 参考：`param.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/host/include/param.h>`_
 
 飞地生命周期
--------------
+------------
 
 蓬莱中的飞地在其存在期间会经历几个阶段：
 
@@ -222,7 +222,7 @@
 参考：`penglai-enclave.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/host/include/penglai-enclave.h>`_
 
 安全特性
----------
+--------
 
 蓬莱架构融入了多项安全特性：
 
@@ -232,7 +232,7 @@
 4. **飞地签名**：在加载前验证飞地二进制文件的完整性和真实性。
 
 开发流程
----------
+--------
 
 开发蓬莱应用涉及以下流程：
 
@@ -243,7 +243,7 @@
 5. **部署和运行**：主机应用加载并与签名飞地交互。
 
 结论
------
+----
 
 蓬莱SDK架构为在RISC-V平台上开发安全飞地应用提供了一个全面的框架。通过明确分隔信任和不信任代码，并定义它们之间的明确接口，它使开发者能够创建具有强安全保证的应用。
 

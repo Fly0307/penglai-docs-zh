@@ -1,10 +1,10 @@
 运行演示应用
-=============
+============
 
 本指南将指导您运行Penglai SDK中包含的演示应用程序。这些演示展示了Penglai可信执行环境（TEE）的多种功能，是开发您自己的飞地应用程序的绝佳起点。
 
 可用演示
----------
+--------
 
 Penglai SDK包含多个演示应用程序，展示了飞地功能的不同方面：
 
@@ -37,7 +37,7 @@ Penglai SDK包含多个演示应用程序，展示了飞地功能的不同方面
 参考：`Makefile <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/Makefile>`_
 
 前置条件
----------
+--------
 
 在运行演示之前，请确保您已：
 
@@ -46,7 +46,7 @@ Penglai SDK包含多个演示应用程序，展示了飞地功能的不同方面
 3. 访问运行Penglai启用内核的RISC-V系统或VM
 
 构建演示
----------
+--------
 
 演示使用SDK的构建系统进行构建。每个演示都有自己的Makefile，其中包含来自SDK的常见构建规则。
 
@@ -68,7 +68,7 @@ Penglai SDK包含多个演示应用程序，展示了飞地功能的不同方面
 这将生成飞地二进制文件（例如， ``prime`` ）在演示的目录中。
 
 运行演示
----------
+--------
 
 运行飞地演示需要两个组件：
 
@@ -85,7 +85,7 @@ Penglai SDK包含多个演示应用程序，展示了飞地功能的不同方面
 此命令加载 ``prime`` 飞地并运行它。
 
 简单演示示例：Prime
---------------------
+-------------------
 
 让我们通过"prime"演示作为一个简单示例：
 
@@ -124,7 +124,7 @@ Penglai SDK包含多个演示应用程序，展示了飞地功能的不同方面
 参考：`prime.c <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/prime/prime.c>`_
 
 带参数的演示：hello_arguement
-------------------------------
+-----------------------------
 
 ``hello_arguement`` 演示展示了如何在主机和飞地之间传递参数：
 
@@ -148,10 +148,10 @@ Penglai SDK包含多个演示应用程序，展示了飞地功能的不同方面
     1 + 2 = 3
     飞地名称：Penglai-Prime
 
-参考：`arguements.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/hello_arguement/arguements.h>`_, `host.c <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/hello_arguement/host/host.c>`_
+参考：`arguements.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/hello_arguement/arguements.h>`_, `host.c参数示例 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/hello_arguement/host/host.c>`_
 
 在主机和飞地之间传递参数
--------------------------
+------------------------
 
 主机和飞地之间的参数传递通过称为"不受信任内存"的共享内存区域完成。这是飞地编程中的一个关键概念：
 
@@ -184,7 +184,7 @@ Penglai SDK包含多个演示应用程序，展示了飞地功能的不同方面
 参考：`hello_arguement/host/host.c <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/hello_arguement/host/host.c>`_
 
 运行密码学演示
----------------
+--------------
 
 Penglai SDK包含多个展示密码学操作的演示：
 
@@ -206,7 +206,7 @@ Penglai SDK包含多个展示密码学操作的演示：
 参考：`demo/gm_test_enclaves <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/gm_test_enclaves>`_
 
 数据密封示例
--------------
+------------
 
 ``seal_data`` 演示展示了如何使用密封保护静态数据：
 
@@ -219,7 +219,7 @@ Penglai SDK包含多个展示密码学操作的演示：
 参考：`seal_data.c <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/seal_data/seal_data.c>`_
 
 创建您自己的演示
------------------
+----------------
 
 要创建您自己的飞地应用程序：
 
@@ -258,7 +258,7 @@ Penglai SDK包含多个展示密码学操作的演示：
     }
 
 运行多线程飞地
----------------
+--------------
 
 您可以通过指定线程数来并行运行同一飞地的多个实例：
 
@@ -268,10 +268,10 @@ Penglai SDK包含多个展示密码学操作的演示：
 
 这对于测试您的飞地在并发执行下的性能和稳定性非常有用。
 
-参考：`host.c <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/host/host.c>`_
+参考：`host.c多线程示例 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/host/host.c>`_
 
 结论
------
+----
 
 Penglai SDK提供的演示应用程序为飞地功能提供了宝贵的示例。通过研究和扩展这些演示，您可以使用Penglai TEE开发自己的安全应用程序。从像 ``prime`` 这样的简单演示开始，逐步过渡到更复杂的演示，以便您熟悉飞地概念和编程模式。
 

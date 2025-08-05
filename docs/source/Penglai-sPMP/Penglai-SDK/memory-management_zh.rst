@@ -1,5 +1,5 @@
 内存管理
-===========
+========
 
 内存管理是Penglai SDK中基于飞地的应用程序的一个关键方面。本指南解释了飞地内外内存的工作原理，如何分配和访问不同的内存区域，以及安全内存管理的最佳实践。
 
@@ -26,10 +26,10 @@ Penglai飞地系统遵循结构化的内存布局，以确保隔离和安全。�
 参考：`eapp.h#L4-L15 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/app/include/eapp.h#L4-L15>`_
 
 内存类型及其用途
------------------
+----------------
 
 飞地内部内存
-^^^^^^^^^^^^^
+^^^^^^^^^^^^
 
 飞地内部内存包括代码、数据和堆部分。这部分内存受飞地安全机制保护，宿主应用程序或其他飞地无法访问。
 
@@ -43,7 +43,7 @@ Penglai飞地系统遵循结构化的内存布局，以确保隔离和安全。�
 堆内存由飞地内部的内存分配器管理，该分配器基于Penglai SDK中的musl C库实现。
 
 未受信任内存
-^^^^^^^^^^^^^
+^^^^^^^^^^^^
 
 未受信任内存作为飞地与宿主应用程序之间的共享区域。它适用于：
 
@@ -60,10 +60,10 @@ Penglai飞地系统遵循结构化的内存布局，以确保隔离和安全。�
     unsigned long untrusted_size = get_untrusted_mem_size(args);
 
 宿主端的内存管理
------------------
+----------------
 
 为飞地分配内存
-^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^
 
 创建飞地时，宿主应用程序需要指定内存参数，如栈大小和未受信任内存大小：
 
@@ -87,7 +87,7 @@ Penglai飞地系统遵循结构化的内存布局，以确保隔离和安全。�
 参考：[param.c], [param.h]
 
 未受信任内存分配
-^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^
 
 Penglai SDK中的 ``alloc_untrusted_mem`` 函数为飞地使用分配未受信任内存：
 
@@ -120,10 +120,10 @@ Penglai SDK中的 ``alloc_untrusted_mem`` 函数为飞地使用分配未受信�
 参考：`param.c#L17-L46 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/host/src/param.c#L17-L46>`_
 
 飞地内的内存管理
------------------
+----------------
 
 高效使用堆
-^^^^^^^^^^^
+^^^^^^^^^^
 
 在飞地内处理内存时，请记住以下最佳实践：
 
@@ -141,7 +141,7 @@ Penglai SDK中的 ``alloc_untrusted_mem`` 函数为飞地使用分配未受信�
     free(ptr);  // 使用完毕后释放内存
 
 使用未受信任内存
-^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^
 
 在使用未受信任内存进行宿主-飞地通信时：
 
@@ -167,7 +167,7 @@ Penglai SDK中的 ``alloc_untrusted_mem`` 函数为飞地使用分配未受信�
 参考：`eapp.h#L18-L19 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/app/include/eapp.h#L18-L19>`_
 
 内存相关结构
--------------
+------------
 
 Penglai SDK使用多个结构来管理飞地内存：
 
@@ -193,7 +193,7 @@ Penglai SDK使用多个结构来管理飞地内存：
 参考：`penglai-enclave.h#L21-L28 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/host/include/penglai-enclave.h#L21-L28>`_, `param.h#L81-L91 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/host/include/param.h#L81-L91>`_, `param.h#L100-L105 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/host/include/param.h#L100-L105>`_
 
 内存管理的安全考虑
--------------------
+------------------
 
 内存安全对飞地应用程序至关重要。请记住以下原则：
 
@@ -204,7 +204,7 @@ Penglai SDK使用多个结构来管理飞地内存：
 5. **最小化TCB大小**：尽可能减小飞地的内存占用
 
 结论
------
+----
 
 有效的内存管理对于使用Penglai SDK构建安全和高效的飞地应用程序至关重要。通过理解内存布局、为不同目的使用适当的内存区域，并遵循安全最佳实践，您可以创建既保持飞地提供的安全保证，又高效利用系统资源的应用程序。
 

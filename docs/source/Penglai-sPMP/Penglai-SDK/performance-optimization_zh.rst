@@ -1,5 +1,5 @@
 性能优化
-===========
+========
 
 性能优化是使用Penglai Enclave开发安全和高效应用程序的关键方面。本指南探讨了优化TEE应用程序的关键策略，重点在于减少开销的同时保持安全保证。
 
@@ -11,10 +11,10 @@
 4. **加密操作**：如证明和封存等安全操作会增加计算开销。
 
 主机-Enclave交互优化
------------------------
+--------------------
 
 最小化上下文切换
-^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^
 
 每次调用 ``PLenclave_run()`` 都会触发具有显著开销的上下文切换。最有效的优化是减少这些切换。
 
@@ -33,7 +33,7 @@
 参考：`host.c#L57-L63 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/host/host.c>`_
 
 优化参数传递
-^^^^^^^^^^^^^
+^^^^^^^^^^^^
 
 数据通过不受信任的内存区域在主机和enclave之间交换。高效地组织这些数据对性能至关重要。
 
@@ -67,10 +67,10 @@
 参考：`demo/hello_arguement/host/host.c#L12-L31 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/hello_arguement/host/host.c>`_
 
 内存管理优化
--------------
+------------
 
 Enclave内存布局
-^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^
 
 Enclave内存布局对性能有直接影响：
 
@@ -98,7 +98,7 @@ Enclave内存布局对性能有直接影响：
 参考：`lib/app/include/eapp.h#L3-L17 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/app/include/eapp.h>`_
 
 缓冲区管理
-^^^^^^^^^^^
+^^^^^^^^^^
 
 在使用不受信任的内存缓冲区时：
 
@@ -127,10 +127,10 @@ Enclave内存布局对性能有直接影响：
 这种方法减少了内存分配开销并提高了缓存局部性。
 
 计算优化
----------
+--------
 
 CPU密集型操作
-^^^^^^^^^^^^^^
+^^^^^^^^^^^^^
 
 对于如素数计算示例的CPU密集型操作：
 
@@ -158,7 +158,7 @@ CPU密集型操作
 参考：`demo/prime/prime.c#L4-L13 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/prime/prime.c>`_
 
 并行化策略
------------
+----------
 
 Penglai SDK支持同时运行多个enclave，这可以用于性能提升：
 
@@ -181,7 +181,7 @@ Penglai SDK支持同时运行多个enclave，这可以用于性能提升：
 参考：`demo/host/host.c#L89-L95 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/host/host.c>`_
 
 Enclave生命周期管理
---------------------
+-------------------
 
 Enclave的创建和销毁是昂贵的操作。优化这些阶段：
 
@@ -219,7 +219,7 @@ Enclave的创建和销毁是昂贵的操作。优化这些阶段：
 参考：`penglai-enclave.h#L30-L35 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/host/include/penglai-enclave.h>`_
 
 加密操作优化
--------------
+------------
 
 Penglai SDK包括用于安全目的的加密操作。这些可以进行优化：
 
@@ -236,7 +236,7 @@ Penglai SDK包括用于安全目的的加密操作。这些可以进行优化：
 参考：`demo/host/host.c#L42-L44 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/host/host.c>`_
 
 性能监控和剖析
----------------
+--------------
 
 为了系统地优化你的enclave应用程序：
 
@@ -245,7 +245,7 @@ Penglai SDK包括用于安全目的的加密操作。这些可以进行优化：
 3. **监控enclave指标**：跟踪内存使用、执行时间和上下文切换频率。
 
 最佳实践总结
--------------
+------------
 
 .. list-table::
    :widths: 20 40
@@ -267,6 +267,6 @@ Penglai SDK包括用于安全目的的加密操作。这些可以进行优化：
      - 一次创建enclave并重用
 
 通过应用这些优化策略，你可以在保持安全保证的同时显著提高Penglai Enclave应用程序的性能。
---------
+---------------------------------------------------------------------------------------
 
 提供性能测量和分析工具。

@@ -4,7 +4,7 @@ SM2/SM3/SM4支持
 蓬莱SDK提供了对中国国家密码标准——商密（SM）密码算法的全面支持。这些算法对于需要符合中国监管标准的应用至关重要，并且可以在安全飞地内使用，进行具有强安全保证的密码操作。
 
 商密（SM）密码标准简介
-------------------------
+----------------------
 
 商密密码标准是一套由中国开发并批准为国家标准的算法。蓬莱SDK包括对三种主要SM算法的支持：
 
@@ -32,7 +32,7 @@ SM2/SM3/SM4支持
 参考：`SM2_sv.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/gm/include/SM2_sv.h>`_，`SM3.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/gm/include/SM3.h>`_，`SM4.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/gm/include/SM4.h>`_
 
 在蓬莱SDK中的实现
---------------------
+-----------------
 
 蓬莱SDK将SM密码算法组织在一个专用的 ``gm`` 库中，该库可以被主机应用程序和飞地使用。实现结构如下：
 
@@ -52,7 +52,7 @@ SM2/SM3/SM4支持
 参考：`lib/gm/include <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/gm/include>`_，`lib/gm/source <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/gm/source>`_
 
 SM2：公钥密码学
------------------
+---------------
 
 SM2是一种基于椭圆曲线的公钥密码算法，提供以下功能：
 
@@ -61,7 +61,7 @@ SM2是一种基于椭圆曲线的公钥密码算法，提供以下功能：
 - 密钥交换
 
 关键API函数
-^^^^^^^^^^^^
+^^^^^^^^^^^
 
 .. code-block:: c
 
@@ -80,7 +80,7 @@ SM2是一种基于椭圆曲线的公钥密码算法，提供以下功能：
                   unsigned char Py[], unsigned char R[], unsigned char S[]);
 
 SM2示例用法
-^^^^^^^^^^^^
+^^^^^^^^^^^
 
 以下是使用SM2进行数字签名验证的方法：
 
@@ -111,12 +111,12 @@ SM2示例用法
 参考：`test_sm2.c <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/gm_test_enclaves/test_sm2.c>`_，`SM2_sv.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/gm/include/SM2_sv.h>`_
 
 SM3：哈希函数
---------------
+-------------
 
 SM3是一种密码哈希函数，生成256位的哈希值。它常用于消息完整性验证，也是数字签名方案的一部分。
 
 关键API函数
-^^^^^^^^^^^^
+^^^^^^^^^^^
 
 .. code-block:: c
 
@@ -133,7 +133,7 @@ SM3是一种密码哈希函数，生成256位的哈希值。它常用于消息�
     void SM3_done(SM3_STATE *md, unsigned char *hash);
 
 SM3用法示例
-^^^^^^^^^^^^
+^^^^^^^^^^^
 
 对于单次哈希：
 
@@ -165,7 +165,7 @@ SM3用法示例
 参考：`SM3.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/gm/include/SM3.h>`_
 
 SM4：对称加密
---------------
+-------------
 
 SM4是一种类似于AES的块密码，块大小为128位，密钥长度为128位。蓬莱SDK提供SM4的两种主要操作模式：
 
@@ -173,7 +173,7 @@ SM4是一种类似于AES的块密码，块大小为128位，密钥长度为128�
 2. **OCB（偏移码本）** - 用于认证加密（AEAD）
 
 关键API函数
-^^^^^^^^^^^^
+^^^^^^^^^^^
 
 基本SM4：
 
@@ -221,7 +221,7 @@ SM4-OCB模式（认证加密）：
                        int associated_data_length, unsigned char *out);
 
 SM4-CBC示例用法
-^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^
 
 .. code-block:: c
 
@@ -248,7 +248,7 @@ SM4-CBC示例用法
 参考：`SM4_Enc.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/gm/include/SM4_Enc.h>`_，`test_sm4_cbc.c <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/gm_test_enclaves/test_sm4_cbc.c>`_
 
 SM4-OCB示例用法
-^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^
 
 OCB模式在单次操作中提供保密性和认证，比使用单独的加密和MAC算法更高效：
 
@@ -280,7 +280,7 @@ OCB模式在单次操作中提供保密性和认证，比使用单独的加密�
 参考：`SM4_Enc.h <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/gm/include/SM4_Enc.h>`_，`test_sm4_ocb.c <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/gm_test_enclaves/test_sm4_ocb.c>`_
 
 随机数生成
------------
+----------
 
 安全的随机数生成对于密钥生成和初始化向量等密码操作至关重要。蓬莱SDK通过 ``Random.h`` 接口提供了一个伪随机数生成器。
 
@@ -293,7 +293,7 @@ OCB模式在单次操作中提供保密性和认证，比使用单独的加密�
     void penglai_read_rand(unsigned char rand[], int size);
 
 用法示例
-^^^^^^^^^
+^^^^^^^^
 
 .. code-block:: c
 
@@ -310,7 +310,7 @@ OCB模式在单次操作中提供保密性和认证，比使用单独的加密�
     penglai_read_rand(iv, 16);
 
 使用SM密码算法的最佳实践
---------------------------
+------------------------
 
 1. **适当的密钥管理**：
 
@@ -337,7 +337,7 @@ OCB模式在单次操作中提供保密性和认证，比使用单独的加密�
    - 在信任解密数据之前验证签名和认证标签
 
 结论
------
+----
 
 蓬莱SDK提供的SM2、SM3和SM4密码算法为需要符合中国密码标准的应用提供了完整的解决方案。这些算法可以在安全飞地内使用，为数字签名、安全哈希和数据加密等敏感操作提供强安全保证。
 

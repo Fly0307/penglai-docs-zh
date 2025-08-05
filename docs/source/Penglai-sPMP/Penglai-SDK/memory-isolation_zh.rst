@@ -1,12 +1,12 @@
 内存隔离
-===========
+========
 
 内存隔离是蓬莱飞地（Penglai Enclave）的基础安全机制之一。本文档解释了蓬莱如何实现强大的内存隔离，以保护飞地应用免受来自不信任组件（包括操作系统）的潜在攻击。
 
 内存隔离确保飞地的私有内存不能被飞地外的任何实体访问，包括特权软件如操作系统。这种保护对于维护飞地内敏感数据和代码的机密性和完整性至关重要。
 
 RISC-V架构中的内存隔离
--------------------------
+----------------------
 
 蓬莱利用RISC-V架构的内存保护机制来实现隔离。系统使用在 ``riscv64.h`` 中定义的基于页的保护模型：
 
@@ -27,7 +27,7 @@ RISC-V架构中的内存隔离
 参考：`riscv64.h#L27-L36 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/sign_tool/riscv64.h#L27-L36>`_
 
 蓬莱飞地的内存布局
--------------------
+------------------
 
 蓬莱飞地具有明确定义的内存布局，将信任和非信任内存区域分开：
 
@@ -52,10 +52,10 @@ RISC-V架构中的内存隔离
 参考：`eapp.h#L4-L15 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/app/include/eapp.h#L4-L15>`_
 
 内存隔离实现
--------------
+------------
 
 飞地内存结构
-^^^^^^^^^^^^^
+^^^^^^^^^^^^
 
 蓬莱使用 ``enclave_mem`` 结构定义飞地内存：
 
@@ -75,7 +75,7 @@ RISC-V架构中的内存隔离
 参考：`penglai-enclave-page.h#L47-L54 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/sign_tool/penglai-enclave-page.h#L47-L54>`_
 
 页表管理
-^^^^^^^^^
+^^^^^^^^
 
 蓬莱实现了一个三级页表（由 ``RISCV_PT_LEVEL 3`` 定义）来将虚拟地址转换为物理地址。页表遍历器在映射或访问内存时遍历此结构：
 
@@ -113,7 +113,7 @@ RISC-V架构中的内存隔离
 参考：`penglai-enclave-page.c#L122-L156 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/sign_tool/penglai-enclave-page.c#L122-L156>`_
 
 带保护的内存映射
-^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^
 
 在为飞地映射内存时，蓬莱应用特定的权限标志来控制访问：
 
@@ -134,7 +134,7 @@ RISC-V架构中的内存隔离
 参考：`penglai-enclave-page.h#L26-L29 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/sign_tool/penglai-enclave-page.h#L26-L29>`_
 
 内存分配和映射
-^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^
 
 当需要分配飞地内存时，系统使用以下函数：
 
@@ -169,7 +169,7 @@ RISC-V架构中的内存隔离
 参考：`penglai-enclave-page.c#L186-L191 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/sign_tool/penglai-enclave-page.c#L186-L191>`_
 
 宿主-飞地内存交互
--------------------
+-----------------
 
 宿主应用通过在 ``penglai-enclave.h`` 中定义的受控接口与飞地内存交互。飞地由 ``PLenclave`` 结构表示：
 
@@ -195,7 +195,7 @@ RISC-V架构中的内存隔离
 参考：`penglai-enclave.h#L21-L28 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/host/include/penglai-enclave.h#L21-L28>`_, `penglai-enclave.h#L30-L38 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/lib/host/include/penglai-enclave.h#L30-L38>`_
 
 内存隔离保证
--------------
+------------
 
 蓬莱的内存隔离机制提供以下保证：
 
@@ -204,7 +204,7 @@ RISC-V架构中的内存隔离
 3. **受控共享**：宿主与飞地之间的数据交换仅通过明确共享的内存区域进行
 
 结论
------
+----
 
 蓬莱飞地中的内存隔离通过硬件强制的页保护机制和精心的软件设计相结合来实现。通过利用RISC-V架构的内存保护特性，蓬莱提供了强大的隔离保证，构成了其安全模型的基础。
 

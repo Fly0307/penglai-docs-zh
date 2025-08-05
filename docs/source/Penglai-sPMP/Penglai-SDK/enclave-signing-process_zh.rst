@@ -1,5 +1,5 @@
 飞地签名流程
-=============
+============
 
 本文档解释了如何在蓬莱TEE（可信执行环境）系统中签署飞地。签署是一个 **关键的安全过程** ，确保只有授权代码可以在蓬莱飞地中运行，并能够在验证过程中验证飞地身份。
 
@@ -11,12 +11,12 @@
 在生产环境中，蓬莱的启动控制机制只允许来自授权开发者的已签署飞地执行。
 
 蓬莱签署工具
--------------
+------------
 
 蓬莱提供了一个专用的签署工具（ ``penglai_sign`` ），用于处理飞地签署过程。该工具支持多种签署模式，以适应不同的安全需求和操作环境。
 
 特性
-^^^^^
+^^^^
 
 - 支持 **SM2加密算法** （中国国家加密标准）
 - **多种签署模式** （单步和两步）
@@ -24,7 +24,7 @@
 - **验证** 签名
 
 签署模式
----------
+--------
 
 蓬莱支持两种签署方法，以适应不同的安全需求：
 
@@ -43,10 +43,10 @@
      - 生产环境、使用HSM的环境
 
 飞地签署步骤指南
------------------
+----------------
 
 前提条件
-^^^^^^^^^
+^^^^^^^^
 
 在签署之前，您需要：
 
@@ -68,7 +68,7 @@
 参考：`penglai_sign_tool.md <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/sign_tool/penglai_sign_tool.md>`_
 
 单步签署
-^^^^^^^^^
+^^^^^^^^
 
 这是最简单的方法，签署过程在一个命令中完成：
 
@@ -86,7 +86,7 @@
 参考：`sign_tool.c#L347-L383 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/sign_tool/sign_tool.c#L347-L383>`_
 
 两步签署
-^^^^^^^^^
+^^^^^^^^
 
 两步签署将哈希生成与签署过程分开，允许您将私钥保存在安全环境中：
 
@@ -96,7 +96,7 @@
 
        ./penglai_sign gendata -enclave your_enclave -out metadata-file
 
-2. **签署哈希**（可以在HSM等安全环境中完成）：
+2. **签署哈希** （可以在HSM等安全环境中完成）：
 
    .. code-block:: bash
 
@@ -120,7 +120,7 @@
 参考：`sign_tool.c#L419-L462 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/sign_tool/sign_tool.c#L419-L462>`_, `penglai_sign_tool.md <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/sign_tool/penglai_sign_tool.md>`_
 
 提取元数据
-^^^^^^^^^^^
+^^^^^^^^^^
 
 要从已签署的飞地中提取元数据进行验证或白名单：
 
@@ -133,7 +133,7 @@
 参考：`sign_tool.c#L335-L346 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/sign_tool/sign_tool.c#L335-L346>`_
 
 理解签署过程
--------------
+------------
 
 让我们探讨在签署飞地时幕后发生的情况：
 
@@ -154,7 +154,7 @@
         蓬莱签署工具->>用户: 返回已签署的飞地
 
 步骤1：加载飞地
-^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^
 
 签署工具首先加载飞地ELF文件，并准备进行度量值计算：
 
@@ -165,7 +165,7 @@
 参考：`sign_tool.c#L90-L121 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/sign_tool/sign_tool.c#L90-L121>`_
 
 步骤2：计算飞地哈希
-^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^
 
 工具然后计算飞地的加密哈希（度量值），代表飞地的身份。这个哈希是从以下内容计算的：
 
@@ -178,14 +178,14 @@
 参考：`sign_tool.c#L32-L36 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/sign_tool/sign_tool.c#L32-L36>`_
 
 步骤3：签署哈希
-^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^
 
 使用SM2私钥签署哈希，生成加密签名。这个签名证明飞地得到了私钥持有者的批准。
 
 参考：`sign_tool.c#L369-L371 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/sign_tool/sign_tool.c#L369-L371>`_
 
 步骤4：更新ELF文件
-^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^
 
 最后，工具将以下信息添加到ELF文件的 ``.note.penglaimeta`` 段：
 
@@ -206,7 +206,7 @@
 参考：`penglai_sign_tool.md <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/sign_tool/penglai_sign_tool.md>`_
 
 与验证的关系
--------------
+------------
 
 飞地签署过程与远程验证密切相关：
 
@@ -222,7 +222,7 @@
 这允许远程方验证飞地的身份以及它是否在合法的蓬莱硬件上运行。
 
 最佳实践
----------
+--------
 
 1. **保护私钥**：将私钥安全存储，生产环境中最好使用硬件安全模块（HSM）
 2. **生产环境使用两步签署**
@@ -231,7 +231,7 @@
 5. **将飞地哈希加入白名单**：将批准的飞地哈希注册到蓬莱验证服务
 
 故障排除
----------
+--------
 
 您可能遇到的常见问题：
 
@@ -251,6 +251,6 @@
      - 注意当前实现可能在OpenSSL和内部GM库之间有兼容性问题
 
 结论
------
+----
 
 飞地签署是蓬莱安全模型的基础部分，确保只有授权代码可以在TEE中执行。通过遵循本文档中概述的过程，您可以正确地为开发和生产环境签署飞地。
