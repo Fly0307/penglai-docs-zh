@@ -1,10 +1,10 @@
 安装要求
-==================
+--------
 
 本指南概述了成功构建和运行Penglai Enclave sPMP所需的系统要求、依赖项和先决条件。了解这些要求将确保安装过程顺利进行，无论您是在设置开发环境还是准备部署。
 
 硬件要求
-==================
+~~~~~~~~
 
 - **架构** ：兼容RISC-V (RV64)的系统
 - **内存** ：建议最小2GB RAM（4GB+以获得最佳性能）
@@ -13,7 +13,7 @@
 对于物理硬件，Nuclei设备的Penglai在 `Nuclei Linux SDK <https://github.com/Nuclei-Software/nuclei-linux-sdk/tree/dev_flash_penglai_spmp>`_ 中维护。
 
 软件先决条件
-==================
+~~~~~~~~~~~~
 
 - **Docker** ：用于构建Penglai组件
 
@@ -29,7 +29,7 @@
 - **Git** ：用于克隆仓库和管理子模块
 
 版本兼容性矩阵
-==================
+~~~~~~~~~~~~~~~~
 
 Penglai的要求因您计划使用的OpenEuler和OpenSBI版本而异。
 
@@ -51,7 +51,7 @@ Penglai的要求因您计划使用的OpenEuler和OpenSBI版本而异。
      - 必须编译U-Boot，最新Penglai enclave驱动程序
 
 工具链要求
-==================
+~~~~~~~~~~
 
 不同组件根据版本需要特定的工具链：
 
@@ -61,10 +61,10 @@ Penglai的要求因您计划使用的OpenEuler和OpenSBI版本而异。
   - 对于OpenSBI ≤ 1.0：工具链位于 ``/home/penglai/toolchain-720/bin/riscv64-unknown-linux-gnu-``
 
 资源要求
-==================
+~~~~~~~~
 
 磁盘镜像
-------------------
+~~~~~~~~
 
 您需要适合您版本的OpenEuler磁盘镜像：
 
@@ -82,24 +82,24 @@ Penglai的要求因您计划使用的OpenEuler和OpenSBI版本而异。
 命名约定很重要，因为脚本会自动查找具有特定命名模式的文件。
 
 组件特定要求
-==================
+~~~~~~~~~~~~
 
 OpenSBI
-------------------
+~~~~~~~
 
 - **源码** ：包含在仓库中（ ``opensbi-0.9`` ， ``opensbi-1.0`` ， ``opensbi-1.2`` ， ``opensbi-1.3`` ）
 - **构建依赖** ：RISC-V GNU工具链，Linux内核镜像
 - **固件输出** ：将生成 ``fw_payload.elf`` 或 ``fw_payload.bin`` ，具体取决于OpenEuler版本
 
 Penglai Enclave驱动程序
-------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - **源码** ：位于 ``penglai-enclave-driver/`` 目录
 - **依赖** ：已编译的Linux内核
 - **输出** ： ``penglai.ko`` 内核模块
 
 构建过程依赖
-------------------
+~~~~~~~~~~~~
 
 完整构建过程存在组件间的依赖关系：
 
@@ -123,7 +123,7 @@ Penglai Enclave驱动程序
 参考： `build_enclave_driver.sh <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/scripts/build_enclave_driver.sh>`_ , `build_opensbi.sh <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/scripts/build_opensbi.sh>`_
 
 硬件特定要求
-==================
+~~~~~~~~~~~~
 
 虽然Penglai主要设计用于QEMU进行开发和测试，但它也可以在物理RISC-V硬件上运行：
 
@@ -131,7 +131,7 @@ Penglai Enclave驱动程序
 - **内存要求** ：物理系统应至少有4GB RAM
 
 Docker环境细节
-==================
+~~~~~~~~~~~~~~
 
 Docker容器提供了完整的构建环境，包括：
 
@@ -153,12 +153,12 @@ Docker容器提供了完整的构建环境，包括：
    ./docker_cmd.sh opensbi-1.2
 
 网络要求
-==================
+~~~~~~~~
 
 - **互联网访问** ：用于下载Docker镜像和OpenEuler磁盘镜像
 - QEMU环境将主机端口12055的SSH转发到客户机端口22，允许远程访问虚拟机
 
 下一步
-==================
+~~~~~~
 
 在确保满足所有要求后，请继续阅读 :doc:`2-quick-start_zh` 指南或 :doc:`4-running-with-qemu_zh` 以获取详细的设置说明。

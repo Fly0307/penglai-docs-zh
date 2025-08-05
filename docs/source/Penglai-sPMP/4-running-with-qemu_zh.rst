@@ -1,10 +1,10 @@
 使用QEMU运行
-==================
+------------
 
 本指南介绍如何使用 QEMU 运行 Penglai Enclave。QEMU 是一款多功能的模拟器，可以模拟 RISC-V 硬件。通过 QEMU，可以在不需要物理 RISC-V 硬件的情况下，便捷地测试和开发 Penglai Enclave。
 
 前置条件
-==================
+~~~~~~~~
 
 在用 QEMU 运行 Penglai Enclave 之前，请确保具备以下条件：
 
@@ -14,14 +14,14 @@
 - **磁盘空间** ：至少 10GB 的空闲空间用于构建和磁盘镜像
 
 硬件要求
-------------------
+^^^^^^^^
 
 - **CPU** ：推荐多核处理器（构建过程使用并行编译）
 - **RAM** ：至少 4GB 可用（2GB 分配给 QEMU 虚拟机）
 - **磁盘** ：推荐使用 SSD 以提高构建性能
 
 构建过程概览
-==================
+~~~~~~~~~~~~
 
 使用 QEMU 运行 Penglai 需要构建或获取以下组件：
 
@@ -33,12 +33,12 @@
 构建过程会根据所使用的 OpenEuler 版本略有不同。
 
 设置 OpenEuler 磁盘镜像
-=======================
+-----------------------
 
 首先，下载适当的 OpenEuler 磁盘镜像：
 
 对于 OpenEuler 23.03（或更新版本）：
-====================================
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: bash
 
@@ -47,7 +47,7 @@
    mv openEuler-23.03-V1-base-qemu-preview.qcow2 openEuler-2303-qemu-riscv64.qcow2
 
 对于 OpenEuler 20.03：
-----------------------
+^^^^^^^^^^^^^^^^^^^^^^
 
 从提供的链接下载镜像并重命名为预期格式：
 
@@ -57,12 +57,12 @@
    mv openEuler-preview.riscv64.qcow2 openEuler-2003-qemu-riscv64.qcow2
 
 构建 OpenSBI 支持 Penglai
-===========================
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 OpenSBI（开放监管二进制接口）作为 RISC-V 系统的固件，在我们的案例中，它与 Penglai Enclave 支持集成。不同版本的 OpenEuler 需要不同的构建方法：
 
 对于 OpenEuler < 23.03（例如 20.03）：
--------------------------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: bash
 
@@ -86,7 +86,7 @@ OpenSBI（开放监管二进制接口）作为 RISC-V 系统的固件，在我�
    CROSS_COMPILE=/home/penglai/toolchain-720/bin/riscv64-unknown-linux-gnu- make O=build-oe/qemu-virt PLATFORM=generic FW_PAYLOAD=y FW_PAYLOAD_PATH=/home/penglai/penglai-enclave/Image
 
 对于 OpenEuler ≥ 23.03：
---------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: bash
 
@@ -105,12 +105,12 @@ OpenSBI（开放监管二进制接口）作为 RISC-V 系统的固件，在我�
 主要区别在于，对于 OpenEuler ≥ 23.03，OpenSBI 使用 U-Boot 作为有效载荷，而旧版本直接使用内核 Image。
 
 构建 Penglai Enclave 驱动
-===========================
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Penglai Enclave 驱动是一个内核模块，提供 Linux 内核与 Penglai Enclave 之间的接口。
 
 对于 OpenEuler < 23.03：
---------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: bash
 
@@ -121,12 +121,12 @@ Penglai Enclave 驱动是一个内核模块，提供 Linux 内核与 Penglai Enc
 这将生成 ``penglai.ko`` 文件，位于 ``penglai-enclave-driver`` 目录中。
 
 对于 OpenEuler ≥ 23.03：
---------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 你需要首先启动 OpenEuler 虚拟机，然后在虚拟机内编译驱动。这将在下面的"运行和使用 Penglai"部分中介绍。
 
 构建 Penglai SDK
-==================
+~~~~~~~~~~~~~~~~
 
 Penglai SDK 提供用于开发 Enclave 应用的库和工具：
 
@@ -142,7 +142,7 @@ Penglai SDK 提供用于开发 Enclave 应用的库和工具：
    PENGLAI_SDK=$(pwd) make -j8
 
 使用 QEMU 运行
-==================
+~~~~~~~~~~~~~~
 
 现在所有组件都已构建完毕，你可以使用 QEMU 运行支持 Penglai 的 OpenEuler。仓库提供了一个便捷的脚本：
 
@@ -158,12 +158,12 @@ Penglai SDK 提供用于开发 Enclave 应用的库和工具：
    ./run_openeuler.sh -k 2303 -o 1.2
 
 理解 QEMU 配置
-==================
+~~~~~~~~~~~~~~
 
 让我们检查用于不同 OpenEuler 版本的 QEMU 配置：
 
 对于 OpenEuler < 23.03：
---------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: bash
 
@@ -180,7 +180,7 @@ Penglai SDK 提供用于开发 Enclave 应用的库和工具：
        -bios none
 
 对于 OpenEuler ≥ 23.03：
---------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: bash
 
@@ -203,12 +203,12 @@ Penglai SDK 提供用于开发 Enclave 应用的库和工具：
 - 新版本不使用内核命令行 (``-append``)
 
 在运行的虚拟机中使用 Penglai
-=============================
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 启动 OpenEuler 后，按照以下步骤使用 Penglai Enclave：
 
 对于 OpenEuler < 23.03：
---------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 1. **加载 Penglai 驱动** ：
 
@@ -227,7 +227,7 @@ Penglai SDK 提供用于开发 Enclave 应用的库和工具：
       ./host/host.bin ./enclave/enclave.bin
 
 对于 OpenEuler ≥ 23.03：
---------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 1. **在虚拟机内构建 Penglai 驱动** ：
 
@@ -249,10 +249,10 @@ Penglai SDK 提供用于开发 Enclave 应用的库和工具：
 2. **构建和运行 Penglai 应用** （与上一步类似）
 
 常见问题排查
-==================
+~~~~~~~~~~~~
 
 QEMU 版本问题
-------------------
+^^^^^^^^^^^^^
 
 如果遇到 QEMU 相关问题，确保你的版本兼容：
 
@@ -260,7 +260,7 @@ QEMU 版本问题
 - 对于 OpenEuler ≥ 22：推荐使用 QEMU 版本 ≥ 8.0
 
 OpenSBI 构建失败
-------------------
+^^^^^^^^^^^^^^^^
 
 如果 OpenSBI 构建失败：
 
@@ -269,7 +269,7 @@ OpenSBI 构建失败
 3. 对于 OpenSBI 1.2 和 OpenEuler ≥ 23.03，确保 U-Boot 正确构建
 
 内核模块加载问题
-------------------
+^^^^^^^^^^^^^^^^
 
 如果 Penglai 驱动加载失败：
 
@@ -278,7 +278,7 @@ OpenSBI 构建失败
 3. 尝试在运行的虚拟机内重新构建驱动
 
 后续步骤
-==================
+~~~~~~~~
 
 成功使用 QEMU 运行 Penglai 后，可以考虑：
 

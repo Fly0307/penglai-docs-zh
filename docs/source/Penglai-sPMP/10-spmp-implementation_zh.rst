@@ -1,7 +1,7 @@
 sPMP实现
-==================
+--------
 
-监督物理内存保护（sPMP）是标准 RISC-V 物理内存保护（PMP）机制的一个扩展，它在管理级别上提供硬件强制的内存隔离。虽然标准的 PMP 在机器模式级别上运行，sPMP 将类似的功能带到了管理模式，为 Penglai 系统中的隔离区实现了细粒度的内存访问控制。
+管理物理内存保护（sPMP）是标准 RISC-V 物理内存保护（PMP）机制的一个扩展，它在管理级别上提供硬件强制的内存隔离。虽然标准的 PMP 在机器模式级别上运行，sPMP 将类似的功能带到了管理模式，为 Penglai 系统中的隔离区实现了细粒度的内存访问控制。
 
 sPMP 在 Penglai 隔离区系统中充当关键的安全原语，通过以下方式：
 
@@ -15,10 +15,10 @@ sPMP 在 Penglai 隔离区系统中充当关键的安全原语，通过以下方
    当前sPMP的硬件规范和特性并未支持，下述sPMP相关的保护机制在penglai Enclave中也尚未启用，主要由PMP实现隔离区保护。但sPMP隔离机制和PMP隔离相似。
 
 sPMP 架构
-==================
+~~~~~~~~~
 
 sPMP 寄存器
-------------------
+^^^^^^^^^^^
 
 sPMP 通过一组控制和状态寄存器（CSRs）实现，这些寄存器定义了受保护的内存区域：
 
@@ -29,7 +29,7 @@ sPMP 通过一组控制和状态寄存器（CSRs）实现，这些寄存器定�
 Penglai 中的实现支持 **8 个 sPMP 区域** （由 ``NSPMP`` 定义为 8），在灵活性和实现复杂性之间提供了合理的平衡。
 
 权限配置
-------------------
+^^^^^^^^
 
 每个 sPMP 区域在 ``spmpcfg0`` 中有相关的权限位定义：
 
@@ -64,7 +64,7 @@ Penglai 中的实现支持 **8 个 sPMP 区域** （由 ``NSPMP`` 定义为 8）
    |spmp7cfg|spmp6cfg|spmp5cfg|spmp4cfg|spmp3cfg|spmp2cfg|spmp1cfg|spmp0cfg|
 
 地址模式
-------------------
+^^^^^^^^
 
 sPMP 支持多种地址模式，决定内存区域的定义方式：
 
@@ -89,7 +89,7 @@ sPMP 支持多种地址模式，决定内存区域的定义方式：
      - 区域被禁用
 
 sPMP 配置 API
-==================
+~~~~~~~~~~~~~
 
 Penglai 提供了一个简单的 API 用于配置 sPMP 区域：
 
@@ -124,10 +124,10 @@ Penglai 提供了一个简单的 API 用于配置 sPMP 区域：
 这些宏处理访问 sPMP CSRs 的底层细节，包括通过 sfence.vma 指令进行适当的同步。
 
 使用 sPMP 进行内存管理
-======================
+~~~~~~~~~~~~~~~~~~~~~~
 
 内存区域管理
-------------------
+^^^^^^^^^^^^
 
 Penglai 实现了一个与 sPMP 协作的内存管理系统，用于为隔离区分配和保护内存。该系统定义了几个关键数据结构：
 
@@ -164,7 +164,7 @@ Penglai 实现了一个与 sPMP 协作的内存管理系统，用于为隔离区
 - 当一个块被分割时，生成的"伙伴"被添加到适当大小的列表中
 
 隔离区内存保护
-------------------
+^^^^^^^^^^^^^^
 
 内存管理系统提供函数以授予和撤销对内存区域的访问：
 
@@ -184,11 +184,59 @@ Penglai 实现了一个与 sPMP 协作的内存管理系统，用于为隔离区
 
 这些函数配置 sPMP 条目，以对不同内存区域实施适当的访问权限。
 
+内存分配 API
+^^^^^^^^^^^^
+
+内存管理系统暴露了以下 API：
+
+.. code-block:: c
+
+   // 使用内存区域初始化内存管理系统
+   uintptr_t mm_init(uintptr_t paddr, unsigned long size);
+    
+   // 分配请求大小的内存（可能返回多于请求的内存）
+   void* mm_alloc(unsigned long req_size, unsigned long* resp_size);
+    
+   // 释放先前分配的内存
+   int mm_free(void* paddr, unsigned long size);
+
+这些函数处理底层的伙伴分配系统，并与 sPMP 配置协同工作，确保内存得到适当保护。
+
+与 OpenSBI 和 Linux 内核的集成
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+OpenSBI 集成
+^^^^^^^^^^^^
+
+Penglai 将 sPMP 集成到 OpenSBI 框架中，该框架实现安全监控功能。在 M 模式下运行时，OpenSBI 处理：
+
+1. 隔离区内存保护的 sPMP 配置
+2. 不同隔离区之间的切换（根据需要重新配置 sPMP）
+3. 捕获和处理 sPMP 违规
+
+在 ``penglai-enclave.h`` 中定义的 SBI 调用（SBI_SM_* 常量）提供了 Linux 内核驱动程序和 OpenSBI 实现之间的接口。
+
+Linux 内核驱动
+^^^^^^^^^^^^^^
+
+Linux 内核中的 Penglai 隔离区驱动程序通过 SBI 调用与 sPMP 功能接口：
+
+.. code-block:: c
+
+   // 示例：为隔离区分配安全内存
+   ret = SBI_CALL_1(SBI_SM_ALLOC_ENCLAVE_MEM, __pa(require_sec_memory));
+   pa = require_sec_memory->paddr;
+    
+   // 示例：扩展可用于安全监控的内存
+   ret = SBI_CALL_2(SBI_SM_MEMORY_EXTEND, __pa(addr), (1 << (order+RISCV_PGSHIFT)));
+
+驱动程序不直接操作 sPMP 寄存器，这些寄存器只能从 M 模式访问。相反，它通过 SBI 接口请求操作。
+
 安全模型
-==================
+~~~~~~~~
 
 内存隔离保证
-------------------
+^^^^^^^^^^^^
 
 sPMP 实现提供了几个关键的安全保证：
 
@@ -198,8 +246,17 @@ sPMP 实现提供了几个关键的安全保证：
 
 这些保证由硬件通过 sPMP 机制强制执行，提供了对软件错误和恶意攻击的强大保护。
 
+异常处理
+^^^^^^^^
+
+当发生未经授权的访问尝试时，sPMP 触发异常并设置 ``spmpexpt`` 寄存器（0x145）。安全监控器可以：
+
+1. 通过 ``spmpexpt`` 寄存器检测违规
+2. 确定违规访问
+3. 采取适当行动（终止隔离区、记录违规等）
+
 使用流程
-==================
+~~~~~~~~
 
 Penglai 系统中 sPMP 的典型使用流程如下（同PMP流程）：
 
@@ -223,11 +280,21 @@ Penglai 系统中 sPMP 的典型使用流程如下（同PMP流程）：
        OpenSBI(M模式)->> 应用程序: 切换到隔离区代码
        Note over 应用程序: 隔离区执行
 
+       应用程序->>OpenSBI(M模式): 退出/OCALL
+       OpenSBI(M模式)->>sPMP硬件: 为内核恢复sPMP
+       OpenSBI(M模式)->>Linux内核: 返回到内核
+
+       应用程序->>Linux内核: 销毁隔离区
+       Linux内核->>OpenSBI(M模式): SBI_SM_DESTROY_ENCLAVE
+       OpenSBI(M模式)->>sPMP硬件: 清除sPMP区域
+       OpenSBI(M模式)->>OpenSBI(M模式): mm_free()
+       OpenSBI(M模式)->>Linux内核: 确认销毁
+
 性能考虑
-==================
+~~~~~~~~
 
 优化策略
-------------------
+^^^^^^^^
 
 1. **最小化 sPMP 区域数量** ：仅有 8 个 sPMP 区域可用，仔细的内存布局可以减少所需区域数量
 
@@ -239,135 +306,21 @@ Penglai 系统中 sPMP 的典型使用流程如下（同PMP流程）：
    - 在隔离区之间切换
    - 动态内存操作（扩展/释放）
 
+4. **区域重叠检查** ：系统使用辅助宏高效检查区域重叠：
+
+   .. code-block:: c
+
+      // 检查区域是否重叠
+      #define region_overlap(pa0, size0, pa1, size1) (((pa0<=pa1) && ((pa0+size0)>pa1)) \
+          || ((pa1<=pa0) && ((pa1+size1)>pa0)))
+       
+      // 检查一个区域是否包含另一个区域
+      #define region_contain(pa0, size0, pa1, size1) (((unsigned long)(pa0) <= (unsigned long)(pa1)) \
+          && (((unsigned long)(pa0) + (unsigned long)(size0)) >= ((unsigned long)(pa1) + (unsigned long)(size1))))
+
 结论
-==================
+~~~~
 
 Penglai 中的 sPMP 实现为隔离区系统提供了坚实的基础，通过将 RISC-V 的 PMP 机制扩展到管理级别，它实现了硬件强制的安全边界，隔离了隔离区和操作系统。与 OpenSBI 和 Linux 内核驱动的仔细集成，创建了一个完整的系统，开发者可以利用它构建具有强大隔离保证的安全应用程序。
 
 理解 sPMP 实现对于在 Penglai 隔离区上工作的开发者至关重要，因为它支撑着安全模型，并影响着如何分配和管理内存以实现最佳的安全性和性能。
-
-   - 内核API
-   - SBI调用接口
-   - 配置管理
-
-3. **安全策略**
-
-   - 访问控制
-   - 隔离保证
-   - 威胁模型
-
-内存保护机制
-==================
-
-sPMP通过以下机制实现内存保护：
-
-地址匹配模式
-------------------
-
-支持多种地址匹配模式：
-
-- **TOR（Top of Range）** ：范围顶部匹配
-- **NA4（Naturally Aligned 4-byte）** ：4字节自然对齐
-- **NAPOT（Naturally Aligned Power-of-Two）** ：2的幂次自然对齐
-
-权限控制
-------------------
-
-提供细粒度的权限控制：
-
-- **读权限（R）** ：允许读取访问
-- **写权限（W）** ：允许写入访问
-- **执行权限（X）** ：允许指令执行
-- **锁定位（L）** ：防止进一步修改
-
-动态配置
-==================
-
-sPMP支持运行时动态配置：
-
-.. code-block:: c
-
-   // 配置sPMP条目
-   int spmp_config_region(
-       unsigned long base_addr,
-       unsigned long size,
-       unsigned int permissions,
-       unsigned int mode
-   );
-
-   // 启用/禁用保护区域
-   int spmp_enable_region(unsigned int region_id);
-   int spmp_disable_region(unsigned int region_id);
-
-安全考虑
-==================
-
-sPMP实现考虑了以下安全因素：
-
-1. **隔离保证** ：确保不同飞地之间的严格隔离
-2. **权限验证** ：验证所有内存访问权限
-3. **配置保护** ：防止恶意配置修改
-4. **性能优化** ：最小化安全检查开销
-
-与Penglai集成
-==================
-
-sPMP与Penglai系统的集成包括：
-
-- **飞地内存隔离** ：为每个飞地配置独立的内存区域
-- **宿主保护** ：保护宿主系统免受飞地访问
-- **动态管理** ：支持飞地生命周期的动态内存管理
-
-性能影响
-==================
-
-sPMP的性能特征：
-
-- **配置开销** ：动态配置的时间成本
-- **访问延迟** ：内存访问的额外检查
-- **上下文切换** ：飞地切换的性能影响
-
-优化策略包括：
-
-- 批量配置操作
-- 缓存友好的数据结构
-- 硬件加速支持
-
-使用示例
-==================
-
-sPMP的典型使用场景：
-
-.. code-block:: c
-
-   // 为飞地配置保护区域
-   spmp_config_region(
-       enclave_base_addr,
-       enclave_size,
-       SPMP_PERM_READ | SPMP_PERM_WRITE | SPMP_PERM_EXEC,
-       SPMP_MODE_TOR
-   );
-
-   // 启用保护
-   spmp_enable_region(region_id);
-
-   // 运行飞地
-   run_enclave(enclave_id);
-
-   // 清理保护区域
-   spmp_disable_region(region_id);
-
-未来发展
-==================
-
-sPMP技术的未来发展方向：
-
-1. **硬件标准化** ：推动sPMP成为RISC-V标准
-2. **性能优化** ：进一步减少性能开销
-3. **功能扩展** ：支持更复杂的保护模式
-4. **生态系统** ：与更多RISC-V平台集成
-
-结论
-==================
-
-sPMP作为Penglai-Enclave-sPMP的核心技术，为RISC-V平台提供了强大的内存保护能力。通过扩展标准PMP机制，sPMP实现了更灵活、更安全的可信执行环境，为机密计算和安全应用提供了坚实的硬件基础。
