@@ -1,5 +1,5 @@
 补丁分析与扩展
---------------
+==============
 
 9分钟等级：高级
 
@@ -30,12 +30,12 @@
 参考：`README.md <https://github.com/Fly0307/Penglai-Enclave-sPMP/blob/opensbi/README.md>`_
 
 OpenEuler集成补丁
-^^^^^^^^^^^^^^^^^
+-----------------
 
 ``openEuler-Penglai-supports-20210707.patch`` 是用于将蓬莱飞地集成到openEuler生态系统中的基础补丁，通过OpenSBI实现。
 
 功能介绍
-~~~~~~~~
+^^^^^^^^
 
 这个广泛的补丁（在35个文件中插入3,106次）实现了飞地操作所需的核心安全监控功能，包括：
 
@@ -60,7 +60,7 @@ OpenEuler集成补丁
 参考：`openEuler-Penglai-supports-20210707.patch <https://github.com//Fly0307/Penglai-Enclave-sPMP/blob/opensbi/patches/openEuler-Penglai-supports-20210707.patch>`_
 
 应用场景
-~~~~~~~~
+^^^^^^^^
 
 在以下情况下应用此补丁：
 
@@ -69,12 +69,12 @@ OpenEuler集成补丁
 - 在openEuler上设置完整的蓬莱生态系统
 
 大型演示支持补丁
-^^^^^^^^^^^^^^^^
+----------------
 
 ``large-demo-supports-20211026.patch`` 是一个小但重要的补丁，它使内存密集型应用程序（如TensorFlow）能够在飞地内运行。
 
 功能介绍
-~~~~~~~~
+^^^^^^^^
 
 此补丁对Linux内核的内存管理进行了单一但关键的修改：
 
@@ -91,7 +91,7 @@ OpenEuler集成补丁
 参考：`large-demo-supports-20211026.patch <https://github.com/Fly0307/Penglai-Enclave-sPMP/blob/opensbi/patches/large-demo-supports-20211026.patch>`_
 
 应用场景
-~~~~~~~~
+^^^^^^^^
 
 在以下情况下应用此补丁：
 
@@ -100,12 +100,12 @@ OpenEuler集成补丁
 - 使用默认设置遇到"内存不足"错误
 
 睡眠修复补丁
-^^^^^^^^^^^^
+------------
 
 ``sleeping-fix-20240126.patch`` 解决了在分配内存时可能出现的死锁问题。
 
 功能介绍
-~~~~~~~~
+^^^^^^^^
 
 此补丁进行了几项重要更改：
 
@@ -148,7 +148,7 @@ OpenEuler集成补丁
 参考：`sleeping-fix-20240126.patch <https://github.com/Fly0307/Penglai-Enclave-sPMP/blob/opensbi/patches/sleeping-fix-20240126.patch>`_
 
 应用场景
-~~~~~~~~
+^^^^^^^^
 
 在以下情况下应用此补丁：
 
@@ -157,12 +157,12 @@ OpenEuler集成补丁
 - 使用强制严格中断处理的最新内核版本
 
 DKMS支持补丁
-^^^^^^^^^^^^
+------------
 
 ``add-support-for-DKMS-20240320.patch`` 通过添加动态内核模块支持（DKMS）增强了蓬莱驱动的可维护性。
 
 功能介绍
-~~~~~~~~
+^^^^^^^^
 
 此补丁通过两项主要更改引入DKMS支持：
 
@@ -187,7 +187,7 @@ DKMS支持补丁
 参考：`add-support-for-DKMS-20240320.patch <https://github.com/Fly0307/Penglai-Enclave-sPMP/blob/opensbi/patches/add-support-for-DKMS-20240320.patch>`_
 
 应用场景
-~~~~~~~~
+^^^^^^^^
 
 在以下情况下应用此补丁：
 
@@ -203,12 +203,12 @@ DKMS支持补丁
    sudo dkms install penglai/1.0
 
 创建自定义扩展
-^^^^^^^^^^^^^^
+--------------
 
 扩展蓬莱功能通常需要创建自定义补丁。以下是一个创建有效扩展的structured方法：
 
 1. 确定扩展目标
-~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^
 
 首先确定需要修改的组件：
 
@@ -217,7 +217,7 @@ DKMS支持补丁
 - **内存管理**：调整内核头文件中的参数以优化资源分配
 
 2. 创建您的补丁
-~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^
 
 按照以下步骤创建结构良好的补丁：
 
@@ -232,7 +232,7 @@ DKMS支持补丁
 4. 通过将其应用到干净的源树来测试补丁
 
 3. 常见扩展场景
-~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^
 
 .. list-table:: 扩展类型和修改文件
    :header-rows: 1
@@ -252,7 +252,7 @@ DKMS支持补丁
      - API兼容性，安全边界
 
 4. 提交扩展
-~~~~~~~~~~~
+^^^^^^^^^^^
 
 如果您开发了有用的扩展，请考虑将其贡献回项目：
 
@@ -262,7 +262,7 @@ DKMS支持补丁
 4. 向主蓬莱存储库提交拉取请求
 
 结论
-^^^^
+----
 
 蓬莱补丁系统提供了一个灵活的机制，用于扩展和自定义飞地功能。通过了解可用的补丁以及如何创建新补丁，您可以根据特定需求调整蓬莱，同时保持与核心系统的兼容性。
 

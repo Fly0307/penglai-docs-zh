@@ -1,5 +1,5 @@
-Penglai sPMP 模块
-=================
+Penglai sPMP 用户手册
+=====================
 
 Penglai sPMP (scalable Physical Memory Protection) 是一个基于RISC-V架构的安全飞地系统，提供了硬件级别的内存隔离和安全保护机制。
 
@@ -22,7 +22,7 @@ Penglai sPMP (scalable Physical Memory Protection) 是一个基于RISC-V架构�
    13patch-analysis_zh
    14-performance-considerations_zh
    15-sdk-overview_zh
-   Penglai-SDK/index_zh
+   .. Penglai-SDK/index_zh
 
 .. 索引和表格
 .. ==================

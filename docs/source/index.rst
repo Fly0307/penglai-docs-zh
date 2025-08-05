@@ -51,10 +51,11 @@ Penglai 包含一套满足不同场景的系统。
    Penglai-manual/User-Manual-PMP_zh.rst
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 3
    :caption: Penglai-sPMP 完整文档
 
    Penglai-sPMP/index_zh
+   Penglai-sPMP/Penglai-SDK/index_zh.rst
 
 .. toctree::
    :maxdepth: 1

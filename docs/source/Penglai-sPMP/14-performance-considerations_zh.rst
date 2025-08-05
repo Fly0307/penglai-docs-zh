@@ -1,18 +1,18 @@
 性能考量
---------
+========
 
 本文档概述了Penglai Enclave sPMP的关键性能考量，帮助开发者优化其安全应用，同时理解其背后的权衡。
 
 性能概述
-^^^^^^^^
+--------
 
 Penglai Enclave旨在在RISC-V平台上平衡 **安全性** 和 **性能**。如引言中所述，Penglai的目标是"安全、高性能且可扩展"。了解性能特性将有助于您设计高效的可信应用。
 
 内存管理影响
-^^^^^^^^^^^^
+------------
 
 Enclave内存分配
-~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^
 
 内存管理是Penglai中一个重要的性能因素。系统从安全区域分配enclave内存，谨慎平衡安全性和效率：
 
@@ -22,7 +22,7 @@ Enclave内存分配
 参考：`penglai-enclave.c <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/penglai-enclave-driver/penglai-enclave.c>`_，`penglai-enclave-page.c <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/penglai-enclave-driver/penglai-enclave-page.c>`_
 
 页表管理
-~~~~~~~~
+^^^^^^^^
 
 页表管理对性能有显著影响：
 
@@ -33,10 +33,10 @@ Enclave内存分配
 参考：`penglai-enclave-page.c <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/penglai-enclave-driver/penglai-enclave-page.c>`_
 
 Enclave生命周期性能
-^^^^^^^^^^^^^^^^^^^
+-------------------
 
 创建与销毁
-~~~~~~~~~~
+^^^^^^^^^^
 
 enclave的创建和销毁涉及影响性能的重要操作：
 
@@ -46,7 +46,7 @@ enclave的创建和销毁涉及影响性能的重要操作：
 参考：`penglai-enclave.c <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/penglai-enclave-driver/penglai-enclave.c>`_，`enclave.h <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.2/include/sm/enclave.h>`_
 
 上下文切换
-~~~~~~~~~~
+^^^^^^^^^^
 
 正常世界和enclave世界之间的上下文切换引入性能开销：
 
@@ -56,7 +56,7 @@ enclave的创建和销毁涉及影响性能的重要操作：
 参考：`enclave.h <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.2/include/sm/enclave.h>`_
 
 PMP配置影响
-^^^^^^^^^^^
+-----------
 
 物理内存保护（PMP）是Penglai安全模型的基础，但对性能有影响：
 
@@ -67,7 +67,7 @@ PMP配置影响
 参考：`pmp.h <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.2/include/sm/pmp.h>`_
 
 优化OCalls和ECalls
-^^^^^^^^^^^^^^^^^^
+------------------
 
 enclave与不可信世界之间的调用对性能有显著影响：
 
@@ -96,7 +96,7 @@ enclave与不可信世界之间的调用对性能有显著影响：
 参考：`enclave.h <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/opensbi-1.2/include/sm/enclave.h>`_
 
 中断处理与性能
-^^^^^^^^^^^^^^
+--------------
 
 中断处理影响enclave的响应性：
 
@@ -104,30 +104,30 @@ enclave与不可信世界之间的调用对性能有显著影响：
 - **中断延迟**：当enclave执行期间发生中断时，涉及世界切换开销以处理中断。
 
 性能调优建议
-^^^^^^^^^^^^
+------------
 
 内存优化
-~~~~~~~~
+^^^^^^^^
 
 - **适当大小的Enclave**：仅分配enclave实际需要的内存。较大的enclave会增加内存压力和PMP配置复杂性。
 - **最小化页表操作**：将相关数据分组以最小化页表遍历和TLB未命中。
 - **高效的内存布局**：组织enclave内存以改善局部性并减少缓存未命中。
 
 减少世界转换
-~~~~~~~~~~~~
+^^^^^^^^^^^^
 
 - **批量操作**：将多个操作合并为单个ECall或OCall，以减少世界转换次数。
 - **谨慎的接口设计**：设计enclave接口以最小化在安全和不安全世界之间频繁转换的需求。
 - **缓冲区管理**：使用高效的缓冲区传递技术以减少世界间的复制操作。
 
 硬件考量
-~~~~~~~~
+^^^^^^^^
 
 - **PMP寄存器**：在设计包含多个enclave的复杂系统时，注意有限的PMP寄存器数量（16个）。
 - **CPU选择**：对于生产部署，选择具有加速TEE操作的硬件特性的RISC-V处理器，如快速PMP切换。
 
 与其他TEE的性能比较
-^^^^^^^^^^^^^^^^^^^
+-------------------
 
 Penglai Enclave sPMP与其他RISC-V TEE解决方案相比，提供有竞争力的性能：
 
@@ -157,10 +157,10 @@ Penglai Enclave sPMP与其他RISC-V TEE解决方案相比，提供有竞争力�
      - 有限
 
 高级性能考量
-^^^^^^^^^^^^
+------------
 
 多enclave场景
-~~~~~~~~~~~~~
+^^^^^^^^^^^^^
 
 当同时运行多个enclave时：
 
@@ -168,7 +168,7 @@ Penglai Enclave sPMP与其他RISC-V TEE解决方案相比，提供有竞争力�
 - **调度影响**：时间分片方法影响多个enclave如何共享CPU资源。
 
 与openEuler的集成
-~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^
 
 当与openEuler集成时（如仓库中所示）：
 
@@ -178,7 +178,7 @@ Penglai Enclave sPMP与其他RISC-V TEE解决方案相比，提供有竞争力�
 参考：`run_openeuler.sh <https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP/blob/opensbi/run_openeuler.sh>`_
 
 结论
-^^^^
+----
 
 了解Penglai Enclave sPMP的性能特性有助于开发者构建高效的安全应用。该系统提供了安全性和性能的良好平衡，但需要谨慎设计以针对特定用例进行优化。在设计enclave应用时，考虑内存管理、上下文切换和PMP配置的影响。
 
