@@ -33,12 +33,12 @@
 构建过程会根据所使用的 OpenEuler 版本略有不同。
 
 设置 OpenEuler 磁盘镜像
-==================
+=======================
 
 首先，下载适当的 OpenEuler 磁盘镜像：
 
 对于 OpenEuler 23.03（或更新版本）：
-------------------
+====================================
 
 .. code-block:: bash
 
@@ -47,7 +47,7 @@
    mv openEuler-23.03-V1-base-qemu-preview.qcow2 openEuler-2303-qemu-riscv64.qcow2
 
 对于 OpenEuler 20.03：
-------------------
+----------------------
 
 从提供的链接下载镜像并重命名为预期格式：
 
@@ -57,12 +57,12 @@
    mv openEuler-preview.riscv64.qcow2 openEuler-2003-qemu-riscv64.qcow2
 
 构建 OpenSBI 支持 Penglai
-==================
+===========================
 
 OpenSBI（开放监管二进制接口）作为 RISC-V 系统的固件，在我们的案例中，它与 Penglai Enclave 支持集成。不同版本的 OpenEuler 需要不同的构建方法：
 
 对于 OpenEuler < 23.03（例如 20.03）：
-------------------
+-------------------------------------------------
 
 .. code-block:: bash
 
@@ -86,7 +86,7 @@ OpenSBI（开放监管二进制接口）作为 RISC-V 系统的固件，在我�
    CROSS_COMPILE=/home/penglai/toolchain-720/bin/riscv64-unknown-linux-gnu- make O=build-oe/qemu-virt PLATFORM=generic FW_PAYLOAD=y FW_PAYLOAD_PATH=/home/penglai/penglai-enclave/Image
 
 对于 OpenEuler ≥ 23.03：
-------------------
+--------------------------
 
 .. code-block:: bash
 
@@ -105,12 +105,12 @@ OpenSBI（开放监管二进制接口）作为 RISC-V 系统的固件，在我�
 主要区别在于，对于 OpenEuler ≥ 23.03，OpenSBI 使用 U-Boot 作为有效载荷，而旧版本直接使用内核 Image。
 
 构建 Penglai Enclave 驱动
-==================
+===========================
 
 Penglai Enclave 驱动是一个内核模块，提供 Linux 内核与 Penglai Enclave 之间的接口。
 
 对于 OpenEuler < 23.03：
-------------------
+--------------------------
 
 .. code-block:: bash
 
@@ -121,7 +121,7 @@ Penglai Enclave 驱动是一个内核模块，提供 Linux 内核与 Penglai Enc
 这将生成 ``penglai.ko`` 文件，位于 ``penglai-enclave-driver`` 目录中。
 
 对于 OpenEuler ≥ 23.03：
-------------------
+--------------------------
 
 你需要首先启动 OpenEuler 虚拟机，然后在虚拟机内编译驱动。这将在下面的"运行和使用 Penglai"部分中介绍。
 
@@ -163,7 +163,7 @@ Penglai SDK 提供用于开发 Enclave 应用的库和工具：
 让我们检查用于不同 OpenEuler 版本的 QEMU 配置：
 
 对于 OpenEuler < 23.03：
-------------------
+--------------------------
 
 .. code-block:: bash
 
@@ -180,7 +180,7 @@ Penglai SDK 提供用于开发 Enclave 应用的库和工具：
        -bios none
 
 对于 OpenEuler ≥ 23.03：
-------------------
+--------------------------
 
 .. code-block:: bash
 
@@ -203,12 +203,12 @@ Penglai SDK 提供用于开发 Enclave 应用的库和工具：
 - 新版本不使用内核命令行 (``-append``)
 
 在运行的虚拟机中使用 Penglai
-==================
+=============================
 
 启动 OpenEuler 后，按照以下步骤使用 Penglai Enclave：
 
 对于 OpenEuler < 23.03：
-------------------
+--------------------------
 
 1. **加载 Penglai 驱动** ：
 
@@ -227,7 +227,7 @@ Penglai SDK 提供用于开发 Enclave 应用的库和工具：
       ./host/host.bin ./enclave/enclave.bin
 
 对于 OpenEuler ≥ 23.03：
-------------------
+--------------------------
 
 1. **在虚拟机内构建 Penglai 驱动** ：
 

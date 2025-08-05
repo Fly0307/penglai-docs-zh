@@ -5,28 +5,28 @@ Penglai sPMP (scalable Physical Memory Protection) 是一个基于RISC-V架构�
 
 .. toctree::
    :maxdepth: 2
-   :caption: 目录
+   :caption: 目录:
 
-   overview_zh
-   quick-start_zh
-   installation-requirements_zh
-   running-with-qemu_zh
-   openeuler-integration_zh
-   architecture-overview_zh
-   enclave-concepts_zh
-   opensbi-integration_zh
-   penglai-enclave-driver_zh
-   spmp-implementation_zh
-   version-compatibility_zh
-   security-model_zh
-   patch-analysis_zh
-   performance-considerations_zh
-   sdk-overview_zh
+   1-overview_zh
+   2-quick-start_zh
+   3-installation-requirements_zh
+   4-running-with-qemu_zh
+   5-openeuler-integration_zh
+   6-architecture-overview_zh
+   7-enclave-concepts_zh
+   8-opensbi-integration_zh
+   9-penglai-enclave-driver_zh
+   10-spmp-implementation_zh
+   11-version-compatibility_zh
+   12-security-model_zh
+   13patch-analysis_zh
+   14-performance-considerations_zh
+   15-sdk-overview_zh
    Penglai-SDK/index_zh
 
-索引和表格
-==================
+.. 索引和表格
+.. ==================
 
-* :ref:`genindex`
-* :ref:`modindex`
-* :ref:`search`
+.. * :ref:`genindex`
+.. * :ref:`modindex`
+.. * :ref:`search`

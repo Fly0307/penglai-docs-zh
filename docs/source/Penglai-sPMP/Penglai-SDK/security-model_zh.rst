@@ -26,4 +26,4 @@ Penglai SDK防护以下威胁：
 
 .. seealso::
    
-   - :doc:`../security-model_zh` - 系统级安全模型
+   - :doc:`../12-security-model_zh` - 系统级安全模型

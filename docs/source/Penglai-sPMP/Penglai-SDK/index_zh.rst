@@ -178,6 +178,6 @@ Penglai是一个开源项目，欢迎通过合并请求和拉取请求进行贡�
 
 .. seealso::
    
-   - :doc:`../overview_zh` - Penglai系统概述
-   - :doc:`../architecture-overview_zh` - 系统架构概览
-   - :doc:`../enclave-concepts_zh` - 飞地技术概念
+   - :doc:`../1-overview_zh` - Penglai系统概述
+   - :doc:`../6-architecture-overview_zh` - 系统架构概览
+   - :doc:`../7-enclave-concepts_zh` - 飞地技术概念

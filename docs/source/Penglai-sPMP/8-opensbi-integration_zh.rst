@@ -26,7 +26,7 @@ Penglai的OpenSBI集成遵循分层架构：
 ==================
 
 1. Penglai的SBI扩展
-------------------
+-------------------
 
 Penglai通过两个自定义SBI扩展接口扩展OpenSBI：
 
@@ -64,7 +64,7 @@ Penglai通过两个自定义SBI扩展接口扩展OpenSBI：
 该结构维护了管理飞地资源和执行上下文所需的所有信息。
 
 4. 基于PMP的内存隔离
-------------------
+--------------------
 
 Penglai使用RISC-V的物理内存保护（PMP）机制来强制飞地与宿主之间的隔离。PMP配置包括：
 
@@ -102,7 +102,7 @@ Penglai支持多个版本的OpenSBI：
 对于OpenSBI版本0.9和1.0，需要特定的旧工具链。对于版本1.2及以后，标准RISC-V工具链即可。
 
 构建支持Penglai的OpenSBI
-==================
+========================
 
 前提条件
 ------------------
@@ -156,7 +156,7 @@ Penglai支持多个版本的OpenSBI：
    ./scripts/build_opensbi.sh -v 1.2 -k 2303
 
 OpenSBI集成工作原理
-==================
+===================
 
 SBI调用流程
 ------------------
@@ -214,6 +214,6 @@ OpenSBI与Penglai飞地的集成为实现RISC-V平台上运行可信应用提供
 下一步
 ==================
 
-- 了解 :doc:`penglai-enclave-driver_zh` 以进行内核级集成
-- 探索 :doc:`spmp-implementation_zh` 以获取更多内存保护细节
-- 查看 :doc:`version-compatibility_zh` 以确保系统兼容性
+- 了解 :doc:`9-penglai-enclave-driver_zh` 以进行内核级集成
+- 探索 :doc:`10-spmp-implementation_zh` 以获取更多内存保护细节
+- 查看 :doc:`11-version-compatibility_zh` 以确保系统兼容性

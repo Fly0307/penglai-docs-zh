@@ -186,6 +186,6 @@ Penglai Enclave sPMP与其他RISC-V TEE解决方案相比，提供有竞争力�
 
 .. seealso::
    
-   - :doc:`spmp-implementation_zh` - sPMP技术实现详情
-   - :doc:`security-model_zh` - 安全模型设计
-   - :doc:`architecture-overview_zh` - 系统架构概览
+   - :doc:`10-spmp-implementation_zh` - sPMP技术实现详情
+   - :doc:`12-security-model_zh` - 安全模型设计
+   - :doc:`6-architecture-overview_zh` - 系统架构概览

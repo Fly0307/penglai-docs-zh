@@ -33,5 +33,5 @@ SDK使用统一的编译系统，通过app.mk和app.lds文件管理编译和链�
 
 .. seealso::
    
-   - :doc:`../architecture-overview_zh` - 整体系统架构
+   - :doc:`../6-architecture-overview_zh` - 整体系统架构
    - :doc:`memory-management_zh` - 内存管理详解

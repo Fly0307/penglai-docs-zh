@@ -267,9 +267,12 @@ Penglai项目在不断演进。对于更高级的功能和未来的兼容性，�
 
 .. seealso::
    
-   - :doc:`installation-requirements_zh` - 系统安装要求
-   - :doc:`running-with-qemu_zh` - QEMU运行指南
-   - :doc:`penglai-enclave-driver_zh` - 驱动程序详细信息
+   - :doc:`3-installation-requirements_zh` - 系统安装要求
+   - :doc:`4-running-with-qemu_zh` - QEMU运行指南
+   - :doc:`9-penglai-enclave-driver_zh` - 驱动程序详细信息
+
+.. list-table:: 版本兼容性概览
+   :header-rows: 1
    :widths: 25 20 20 35
 
    * - OpenEuler版本
@@ -353,7 +356,7 @@ OpenEuler版本差异
 ==================
 
 OpenEuler 20.03及更早版本
-------------------
+--------------------------
 
 **特点：**
 
@@ -382,7 +385,7 @@ OpenEuler 20.03及更早版本
      -bios none
 
 OpenEuler 23.03及更新版本
-------------------
+--------------------------
 
 **特点：**
 
@@ -413,14 +416,14 @@ OpenEuler 23.03及更新版本
 ==================
 
 旧工具链（OpenSBI 0.9/1.0）
-------------------
+----------------------------
 
 - 位置： ``/home/penglai/toolchain-720/bin/``
 - 前缀： ``riscv64-unknown-linux-gnu-``
 - 在Docker镜像中预配置
 
 标准工具链（OpenSBI 1.2+）
-------------------
+----------------------------
 
 - 系统标准位置
 - 前缀： ``riscv64-unknown-linux-gnu-``
@@ -430,14 +433,14 @@ OpenEuler 23.03及更新版本
 ==================
 
 OpenEuler 20.03镜像
-------------------
+--------------------
 
 - 文件名： ``openEuler-2003-qemu-riscv64.qcow2``
 - 来源：项目提供的链接
 - 默认凭据：root/openEuler12#$
 
 OpenEuler 23.03镜像
-------------------
+--------------------
 
 - 文件名： ``openEuler-2303-qemu-riscv64.qcow2``
 - 来源：openEuler官方镜像
@@ -451,7 +454,7 @@ OpenEuler 23.03镜像
 ==================
 
 从旧版本迁移到新版本
-------------------
+----------------------
 
 1. **备份现有配置** ：保存当前的构建脚本和配置
 2. **更新镜像** ：下载新的OpenEuler镜像

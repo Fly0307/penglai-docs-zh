@@ -271,6 +271,6 @@ DKMS支持补丁
 
 .. seealso::
    
-   - :doc:`version-compatibility_zh` - 版本兼容性信息
-   - :doc:`penglai-enclave-driver_zh` - 驱动程序详细信息
-   - :doc:`opensbi-integration_zh` - OpenSBI集成指南
+   - :doc:`11-version-compatibility_zh` - 版本兼容性信息
+   - :doc:`9-penglai-enclave-driver_zh` - 驱动程序详细信息
+   - :doc:`8-opensbi-integration_zh` - OpenSBI集成指南

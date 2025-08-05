@@ -62,5 +62,5 @@ musl是一个轻量级的C标准库实现，在Penglai-SDK中作为飞地应用�
 .. seealso::
    
    - :doc:`Penglai-SDK/index_zh` - Penglai SDK完整文档
-   - :doc:`enclave-concepts_zh` - 飞地技术概念
-   - :doc:`architecture-overview_zh` - 系统架构概览
+   - :doc:`7-enclave-concepts_zh` - 飞地技术概念
+   - :doc:`6-architecture-overview_zh` - 系统架构概览

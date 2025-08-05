@@ -92,7 +92,7 @@ OpenSBI
 - **固件输出** ：将生成 ``fw_payload.elf`` 或 ``fw_payload.bin`` ，具体取决于OpenEuler版本
 
 Penglai Enclave驱动程序
-------------------
+------------------------
 
 - **源码** ：位于 ``penglai-enclave-driver/`` 目录
 - **依赖** ：已编译的Linux内核
@@ -161,4 +161,4 @@ Docker容器提供了完整的构建环境，包括：
 下一步
 ==================
 
-在确保满足所有要求后，请继续阅读 :doc:`quick-start_zh` 指南或 :doc:`running-with-qemu_zh` 以获取详细的设置说明。
+在确保满足所有要求后，请继续阅读 :doc:`2-quick-start_zh` 指南或 :doc:`4-running-with-qemu_zh` 以获取详细的设置说明。
