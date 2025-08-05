@@ -84,7 +84,6 @@ Penglai飞地系统遵循结构化的内存布局，以确保隔离和安全。�
 - 默认未受信任内存地址：从 ``DEFAULT_UNTRUSTED_PTR`` 开始
 - 默认未受信任内存大小：设置为 ``DEFAULT_UNTRUSTED_SIZE``
 
-参考：[param.c], [param.h]
 
 未受信任内存分配
 ^^^^^^^^^^^^^^^^

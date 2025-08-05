@@ -268,7 +268,7 @@ Penglai SDK包含多个展示密码学操作的演示：
 
 这对于测试您的飞地在并发执行下的性能和稳定性非常有用。
 
-参考：`host.c多线程示例 <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/host/host.c>`_
+参考：`host.c <https://github.com/Penglai-Enclave/penglai-sdk/blob/master/demo/host/host.c>`_
 
 结论
 ----

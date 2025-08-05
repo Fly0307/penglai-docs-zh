@@ -178,7 +178,6 @@ SBI调用流程
        OpenSBI-SM->>OpenSBI-SM: sbi_ecall_penglai_host_handler()
        OpenSBI-SM->>OpenSBI-SM: sm_create_enclave()
        OpenSBI-SM->>硬件: 配置PMP
-       硬件-->>OpenSBI-SM: 返回飞地ID
        OpenSBI-SM-->>Linux内核: 返回飞地ID
        Linux内核-->>Penglai驱动: 返回状态
        Penglai驱动-->>应用程序: 返回状态
