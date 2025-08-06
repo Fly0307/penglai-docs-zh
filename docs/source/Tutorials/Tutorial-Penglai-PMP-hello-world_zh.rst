@@ -1,4 +1,4 @@
 Hello World (Penglai-PMP)
 ===========================
 
-Penglai-PMP的教程即将推出。
+请参考查看Penglai-Enclave-sPMP项目文档：`Penglai sPMP 用户手册 <../../Penglai-sPMP/index_zh.html>`_。

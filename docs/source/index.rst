@@ -25,9 +25,8 @@ Penglai 包含一套满足不同场景的系统。
 .. _Penglai-TVM: https://github.com/Penglai-Enclave/Penglai-Enclave-TVM
 .. _Penglai-MCU: https://github.com/Penglai-Enclave/#
 .. _Nuclei-SDK: https://github.com/Nuclei-Software/nuclei-linux-sdk/tree/dev_flash_penglai_spmp
-.. _sPMP: https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP
 .. _Penglai-sPMP: https://github.com/Penglai-Enclave/Penglai-Enclave-sPMP
-
+.. _Penglai-secGear: https://github.com/Penglai-Enclave/Penglai-secGear
 
 .. toctree::
    :maxdepth: 1
@@ -48,7 +47,7 @@ Penglai 包含一套满足不同场景的系统。
 
    Penglai-manual/Penglai-Opensbi-Extension-API_zh.rst
    Penglai-manual/User-Manual-TVM_zh.rst
-   Penglai-manual/User-Manual-PMP_zh.rst
+   .. Penglai-manual/User-Manual-PMP_zh.rst
 
 .. toctree::
    :maxdepth: 3
@@ -56,6 +55,12 @@ Penglai 包含一套满足不同场景的系统。
 
    Penglai-sPMP/index_zh
    Penglai-sPMP/Penglai-SDK/index_zh.rst
+
+.. toctree::
+   :maxdepth: 3
+   :caption: Penglai-secGear 完整文档
+
+   Penglai-secGear/index_zh
 
 .. toctree::
    :maxdepth: 1
