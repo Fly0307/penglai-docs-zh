@@ -6,3 +6,5 @@ build-backend = "flit_core.buildapi"
 name = "Penglai-Enclave"
 authors = [{name = "fly0307", email = "fly0307@sjtu.edu.cn"}]
 dynamic = ["version", "description"]
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
